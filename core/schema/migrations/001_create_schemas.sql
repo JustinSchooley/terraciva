@@ -88,7 +88,7 @@ CREATE SCHEMA IF NOT EXISTS utilities_electric;
 COMMENT ON SCHEMA utilities_electric IS
     'GEA electrical infrastructure: street lights, utility poles, substations, '
     'substation fenced areas, fiber cable, and LED upgrade index. '
-    'Renamed from energy. A peer utilities_gas schema would hold gas data if acquired.';
+    'Architecture lock (May 2026). A peer utilities_gas schema would hold gas data if acquired.';
 
 CREATE SCHEMA IF NOT EXISTS public_safety;
 COMMENT ON SCHEMA public_safety IS
@@ -112,12 +112,12 @@ COMMENT ON SCHEMA facilities IS
 CREATE SCHEMA IF NOT EXISTS education;
 COMMENT ON SCHEMA education IS
     'Schools, school zones, and future educational facilities. '
-    'Renamed from schools. Expandable to libraries, vocational campuses, higher education.';
+    'Architecture lock (May 2026). Expandable to libraries, vocational campuses, higher education.';
 
 CREATE SCHEMA IF NOT EXISTS recreation;
 COMMENT ON SCHEMA recreation IS
     'Parks (polygon boundaries), trails, greenways, and open space. '
-    'Renamed from parks. Recycling centers moved to solid_waste schema.';
+    'Architecture lock (May 2026). Recycling centers moved to solid_waste schema.';
 
 CREATE SCHEMA IF NOT EXISTS solid_waste;
 COMMENT ON SCHEMA solid_waste IS
