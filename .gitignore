@@ -2,3 +2,20 @@
 .venv/
 usa_arcgis_servers.pdf
 .claude/
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# SvelteKit generated files
+.svelte-kit/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# OneDrive sync artifacts
+~$*
+
+# Untracked binary reference files (not versioned)
+notes/TerraCiv_GIS_Inventory_Report.docx
