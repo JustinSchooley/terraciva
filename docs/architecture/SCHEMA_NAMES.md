@@ -1,11 +1,15 @@
 # TerraCiv — Canonical Schema Name Registry
+
+> **Canonical location:** `db/SCHEMA_NAMES.md`
+> This copy in `docs/architecture/` is for human reference. If these two files diverge,
+> `db/SCHEMA_NAMES.md` is authoritative.
 **Status: LOCKED — do not rename schemas without updating this file first.**  
 **Last updated:** 2026-05-09  
 **Schema count:** 21  
 
 Any schema rename must be coordinated across:
 `001_create_schemas.sql` → all DDL files → `deployments/*/config.yaml` →
-all `notes/*.md` documentation → this file (last, as confirmation).
+all `docs/architecture/*.md` documentation → this file (last, as confirmation).
 
 ---
 

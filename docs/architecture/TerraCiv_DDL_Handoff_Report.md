@@ -18,7 +18,7 @@ TerraCiv is a reusable PostGIS enterprise GIS framework for municipal government
 | Phase | Status |
 |-------|--------|
 | Phase 1 — Data Inventory | **Complete.** ~2,100 layers, 87M+ features, 8 departments cataloged. |
-| Phase 2 — Schema Architecture | **Complete.** 21 schemas, ~70+ tables, all design decisions locked. Architecture updated from original 14-schema design. See `core/SCHEMA_NAMES.md` for canonical registry. |
+| Phase 2 — Schema Architecture | **Complete.** 21 schemas, ~70+ tables, all design decisions locked. Architecture updated from original 14-schema design. See `db/SCHEMA_NAMES.md` for canonical registry. |
 | Phase 2 — DDL Writing | **Not started. This is your task.** |
 | Phase 3 — ETL Pipelines | Blocked by DDL completion. |
 
@@ -212,7 +212,7 @@ Spatial-only joins (no FK — use ST_Intersects/ST_Contains):
 Write these in dependency order. Each file should be idempotent where practical.
 
 ```
-core/schema/migrations/
+db/migrations/
 ├── 001_create_schemas.sql       — CREATE SCHEMA IF NOT EXISTS for all 21  ✓ COMPLETE
 ├── 000_shared_functions.sql     — ref.set_updated_at(), ref.check_geom_valid()
 ├── 002_ref_lookups.sql          — All ref.* tables with seed data (start here)
@@ -250,9 +250,9 @@ Read these in this order. They are all available as project knowledge files.
 |----------|----------|-----------------|-----------------|
 | **1 — REQUIRED** | `Schema_Design_Progress_Report.md` | Complete table inventory by schema, column definitions for backbone tables, all design decisions, FK map, excluded layers | **This is your primary specification.** Every table, column, geometry type, and FK is defined here. |
 | **2 — REQUIRED** | `tog_gis_inventory.MD` | Full Phase 1 inventory — all source layers, CRS landscape, authoritative source per department, proposed schema domain map, special handling items | Needed to understand source data formats, feature counts, CRS transformations, and which layers map to which tables. |
-| **3 — REQUIRED** | `core/SCHEMA_NAMES.md` | Canonical schema name registry — all 21 schemas, governing rules, migration file order | Single source of truth for schema names. Check before writing any DDL. |
+| **3 — REQUIRED** | `db/SCHEMA_NAMES.md` | Canonical schema name registry — all 21 schemas, governing rules, migration file order | Single source of truth for schema names. Check before writing any DDL. |
 | **4 — REFERENCE** | `LGIM_Design_Infrastructure.md` | ESRI Local Government Information Model reference — schema patterns, PostGIS DDL examples, lookup table patterns, spatial reference strategy | Design pattern reference. Our schema deviates from LGIM (different schema names, EPSG:6576 not 4326 for storage) but shares the same philosophy. |
-| **5 — REFERENCE** | `docs/DIRECTORY_STRUCTURE.md` | Repository layout, core vs deployment rules, file locations | Tells you where to put the DDL files (`core/schema/migrations/`) and the rules for what belongs in core vs deployments. |
+| **5 — REFERENCE** | `docs/DIRECTORY_STRUCTURE.md` | Repository layout, core vs deployment rules, file locations | Tells you where to put the DDL files (`db/migrations/`) and the rules for what belongs in core vs deployments. |
 | **6 — REFERENCE** | `framework-training-guidance-document.pdf` | FGDC/ANSI NSDI Framework Data Content Standards guidance | National standards context. Reference only — do not redesign the schema to match NSDI; our schema is already finalized. |
 
 ---
@@ -270,7 +270,7 @@ Read these in this order. They are all available as project knowledge files.
 - **Do not skip `ST_IsValid` constraints** on polygon/linestring geometry columns.
 - **Do not forget FK column indexes.** PostgreSQL auto-indexes the referenced (PK)
   side, NOT the referencing (FK) side.
-- **Do not create schemas not in `core/SCHEMA_NAMES.md`.** That file is locked.
+- **Do not create schemas not in `db/SCHEMA_NAMES.md`.** That file is locked.
 
 ---
 

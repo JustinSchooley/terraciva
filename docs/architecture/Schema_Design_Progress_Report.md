@@ -3,7 +3,7 @@
 
 > **Session Date:** April 18, 2026
 > **Status:** Schema architecture complete and finalized. 21 schemas locked.
-> Architecture updated from original 14-schema design. See `core/SCHEMA_NAMES.md`
+> Architecture updated from original 14-schema design. See `db/SCHEMA_NAMES.md`
 > for canonical schema registry. Ready for DDL migration writing.
 > **Next Phase:** Write DDL migrations (002–024) → begin ETL pipeline (Phase 3)
 
@@ -589,8 +589,8 @@ All open questions from the original schema design session are now resolved:
 
 ## 11. Recommended Next Steps
 
-1. **Write DDL** — in dependency order per `core/SCHEMA_NAMES.md` migration file list
-2. **Write `core/schema/migrations/`** — versioned SQL files:
+1. **Write DDL** — in dependency order per `db/SCHEMA_NAMES.md` migration file list
+2. **Write `db/migrations/`** — versioned SQL files:
    - `000_shared_functions.sql` — shared functions (`ref.set_updated_at()`, `ref.check_geom_valid()`)
    - `001_create_schemas.sql` — 21 schemas (complete ✓)
    - `002_ref_lookups.sql` — start here for next DDL session
@@ -623,14 +623,14 @@ All open questions from the original schema design session are now resolved:
 
 ## 12. Reference Documents
 
-All reference material is in `terraciv/notes/`:
+All reference material is in `terraciv/docs/architecture/`:
 
 | File | Contents |
 |---|---|
 | `tog_gis_inventory.MD` | Full Phase 1 inventory — all source layers, CRS landscape, authoritative source table, proposed schema domain map, special handling items |
 | `LGIM_Design_Infrastructure.md` | ESRI Local Government Information Model reference — schema patterns, PostGIS DDL examples, spatial reference strategy, migration checklist |
 | `Schema_Design_Progress_Report.md` | This document |
-| `core/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 21 schema names |
+| `db/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 21 schema names |
 
 ---
 

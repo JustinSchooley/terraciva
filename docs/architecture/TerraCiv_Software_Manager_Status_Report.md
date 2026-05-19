@@ -1,12 +1,12 @@
 # TerraCiv — Project & Architecture Status Report
 
-> **Last updated:** 2026-05-09. Regenerate before each project milestone review.
+> **Last updated:** 2026-05-19. Regenerate before each project milestone review.
 
 **Audience:** Software / IT management  
 **Purpose:** One-page view of where the TerraCiv GIS platform stands and what comes next  
 **Report date:** May 9, 2026  
-**Primary codebase:** `terraciv` (core + `deployments/greeneville`)  
-**Supporting documentation:** `terraciv/notes/`
+**Primary codebase:** `terraciv` (`db/`, `etl/`, `api/`, `web/`, `deployments/greeneville`)  
+**Supporting documentation:** `terraciv/docs/architecture/`
 
 ---
 
@@ -23,7 +23,7 @@
 | Aspect | Choice |
 |--------|--------|
 | **Database** | Single database `terraciv_greeneville`, PostgreSQL **16**, PostGIS **3.4+** |
-| **Structure** | **21 PostgreSQL schemas** separating domains — see `core/SCHEMA_NAMES.md` for full registry |
+| **Structure** | **21 PostgreSQL schemas** separating domains — see `db/SCHEMA_NAMES.md` for full registry |
 | **Spatial CRS** | **Store** geometries in **EPSG:6576** (NAD83(2011) Tennessee State Plane); **publish** **EPSG:4326** to web clients via `_web` views (`ST_Transform`) |
 | **Repository layout** | **`core/`** = reusable schema, migrations, shared logic; **`deployments/greeneville/`** = town-specific configuration |
 | **Scale context** | Inventory: **~2,100 layers**, **87M+ features**, **8 departments** plus external reference data |
@@ -35,7 +35,7 @@
 | Phase | Status | Notes |
 |-------|--------|--------|
 | **1 — Data inventory** | **Complete** | Documented in `tog_gis_inventory.MD` (CRS landscape, sources, departmental coverage). |
-| **2 — Schema architecture** | **Complete** | Locked decisions in `Schema_Design_Progress_Report.md` and `TerraCiv_DDL_Handoff_Report.md` (April 25, 2026 handoff). Architecture updated to 21 schemas May 9, 2026. See `core/SCHEMA_NAMES.md`. |
+| **2 — Schema architecture** | **Complete** | Locked decisions in `Schema_Design_Progress_Report.md` and `TerraCiv_DDL_Handoff_Report.md` (April 25, 2026 handoff). Architecture updated to 21 schemas May 9, 2026. See `db/SCHEMA_NAMES.md`. |
 | **2 — DDL (SQL migrations)** | **In progress (early)** | `001_create_schemas.sql` (21 schemas), `000_shared_functions.sql`, and `_TEMPLATE_schema.sql` exist. Architecture updated to 21 schemas. `002`–`024` and `024_triggers.sql` are not yet written. |
 | **3 — ETL pipelines** | **Not started** | Blocked on applied DDL and stable table contracts. |
 | **4 — Operations / apps** | **Out of scope for this report** | Depends on Phase 3 and deployment choices (e.g. GeoServer, tiles, internal apps). |
@@ -59,8 +59,8 @@ These are **fixed** for Greeneville unless leadership explicitly reopens them:
 ## Documentation hygiene (non-blocking)
 
 - The schema count and architecture are now consistent across all documents (21 schemas, locked).
-- `core/SCHEMA_NAMES.md` is the single source of truth for schema names. All other files should reference it.
-- `TerraCiv_Architecture_Update_Instructions.md` was a one-time alignment runbook. It can be archived to `notes/archive/` once `001_create_schemas.sql` is verified in a dev database.
+- `db/SCHEMA_NAMES.md` is the single source of truth for schema names. All other files should reference it.
+- `TerraCiv_Architecture_Update_Instructions.md` was a one-time alignment runbook. It has been archived to `docs/archive/` — see `docs/archive/TerraCiv_Architecture_Update_Instructions.md`.
 
 ---
 
@@ -88,12 +88,12 @@ These are **fixed** for Greeneville unless leadership explicitly reopens them:
 
 | Document | Role |
 |----------|------|
-| `core/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 21 schema names |
-| `notes/tog_gis_inventory.MD` | Phase 1 inventory and CRS summary |
-| `notes/Schema_Design_Progress_Report.md` | Table inventory, columns, FK map |
-| `notes/TerraCiv_DDL_Handoff_Report.md` | Locked decisions + migration file checklist |
-| `notes/TerraCiv_Architecture_Update_Instructions.md` | Architecture alignment runbook (prompts 1–7) |
-| `core/schema/migrations/*.sql` | Executable DDL (partial set today) |
+| `db/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 21 schema names |
+| `docs/architecture/tog_gis_inventory.md` | Phase 1 inventory and CRS summary |
+| `docs/architecture/Schema_Design_Progress_Report.md` | Table inventory, columns, FK map |
+| `docs/architecture/TerraCiv_DDL_Handoff_Report.md` | Locked decisions + migration file checklist |
+| `docs/archive/TerraCiv_Architecture_Update_Instructions.md` | Architecture alignment runbook (prompts 1–7) |
+| `db/migrations/*.sql` | Executable DDL (partial set today) |
 
 ---
 
