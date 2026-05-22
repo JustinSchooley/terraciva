@@ -1,7 +1,7 @@
 # TerraCiv — Canonical Schema Name Registry
 **Status: LOCKED — do not rename schemas without updating this file first.**  
 **Last updated:** 2026-05-09  
-**Schema count:** 21  
+**Schema count:** 23  
 
 Any schema rename must be coordinated across:
 `001_create_schemas.sql` → all DDL files → `deployments/*/config.yaml` →
@@ -29,7 +29,9 @@ all `notes/*.md` documentation → this file (last, as confirmation).
 | `public_safety`        | Fire/police zones, operational station detail + periodic reports | `fire_stations` extends `facilities.facilities` via FK. |
 | `emergency_management` | Evacuation routes, shelters, hazmat routes, critical infrastructure | Distinct from `public_safety` — preparedness not operations. |
 | `facilities`           | Physical asset anchor: points + area polygons | All town-managed facilities anchor here. Domain schemas extend via `facility_id` FK. No geometry in extension tables. |
+| `finance`              | Finance / Fiscal Geography            | Tax districts, special assessment districts, TIF zones, CIP project locations, utility billing service areas. Owner: Finance Dept. Spatial representation only — no individual tax bills or accounting records. |
 | `education`            | Schools, school zones                 | Renamed from `schools`. Expandable to libraries, higher ed.               |
+| `economic`             | Economic Development                  | Business locations, commercial corridors, enterprise zones, opportunity zones, downtown development districts, tourism districts. Owner: Planning / Economic Development Dept. Distinct from `planning` (draft layers) and `administrative` (adopted boundaries). |
 | `recreation`           | Parks (polygons), trails, open space  | Renamed from `parks`. Recycling centers → `solid_waste`.                  |
 | `solid_waste`          | Landfill enterprise, recycling centers, waste infrastructure | Greene County enterprise landfill. `recycling_centers` moved here from `recreation`. |
 | `census`               | Census tracts, block groups, blocks, redistricting | USCB authoritative. Clip to AOI before load.                |
@@ -100,7 +102,7 @@ Addresses and parcel IDs are NOT in `ref` — they are spatial features in `cada
 ## Migration File Order (Dependency)
 
 ```
-001_create_schemas.sql          — 21 schemas + PostGIS extensions
+001_create_schemas.sql          — 23 schemas + PostGIS extensions
 000_shared_functions.sql        — ref.set_updated_at(), ref.check_geom_valid()  [run after 001]
 002_ref_lookups.sql             — all ref.* tables with seed data
 003_cadastral.sql               — parcels, parcels_cama, addresses
@@ -123,6 +125,8 @@ Addresses and parcel IDs are NOT in `ref` — they are spatial features in `cada
 020_solid_waste.sql             — landfill boundary, cells, leachate, gas, monitoring wells, recycling centers
 021_census.sql                  — tracts, block groups, blocks, redistricting
 022_basemap.sql                 — building footprints, contours, lidar_tiles catalog, elevation surfaces
+025_economic.sql                — economic schema DDL (not yet written)
+026_finance.sql                 — finance schema DDL (not yet written)
 023_web_views.sql               — all _web views (valid_to IS NULL + ST_Transform 4326)
 024_triggers.sql                — BEFORE UPDATE triggers on all tables
 ```

@@ -1,8 +1,8 @@
 -- =============================================================================
 -- TerraCiv — 001_create_schemas.sql
--- Creates all 21 database schemas and enables required extensions
+-- Creates all 23 database schemas and enables required extensions
 -- Idempotent: safe to run multiple times
--- Schema count: 21 — see core/SCHEMA_NAMES.md for canonical registry
+-- Schema count: 23 — see db/SCHEMA_NAMES.md for canonical registry
 -- =============================================================================
 
 CREATE EXTENSION IF NOT EXISTS postgis;
@@ -109,10 +109,26 @@ COMMENT ON SCHEMA facilities IS
     'facilities.facility_areas: MULTIPOLYGON — property boundaries and building footprints. '
     'No geometry in extension tables — they FK to facilities.facilities for location.';
 
+CREATE SCHEMA IF NOT EXISTS finance;
+COMMENT ON SCHEMA finance IS
+    'Fiscal geography owned by the Finance Department. '
+    'Holds spatially-significant fiscal features: tax districts, special assessment districts, '
+    'TIF (Tax Increment Financing) zones, Capital Improvement Program (CIP) project locations, '
+    'and utility billing service areas. Spatial representation only — no individual tax bills, '
+    'payment records, GL codes, fund balances, or accounting/ERP data.';
+
 CREATE SCHEMA IF NOT EXISTS education;
 COMMENT ON SCHEMA education IS
     'Schools, school zones, and future educational facilities. '
     'Architecture lock (May 2026). Expandable to libraries, vocational campuses, higher education.';
+
+CREATE SCHEMA IF NOT EXISTS economic;
+COMMENT ON SCHEMA economic IS
+    'Economic development geography owned by the Planning / Economic Development Department. '
+    'Holds business locations, commercial corridors, enterprise and opportunity zones, '
+    'downtown development authority districts, and tourism districts. '
+    'Distinct from planning schema (draft/proposed layers) and administrative schema '
+    '(adopted regulatory boundaries) — holds active economic development program geography.';
 
 CREATE SCHEMA IF NOT EXISTS recreation;
 COMMENT ON SCHEMA recreation IS

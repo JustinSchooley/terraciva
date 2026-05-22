@@ -24,7 +24,7 @@ terraciv/
 ├── setup-structure.ps1             # Legacy bootstrap script (pre-reorganization; leave alone)
 │
 ├── db/                             # PostgreSQL / PostGIS database work
-│   ├── SCHEMA_NAMES.md             # Canonical schema name registry — 21 schemas, locked
+│   ├── SCHEMA_NAMES.md             # Canonical schema name registry — 23 schemas, locked
 │   ├── migrations/                 # DDL migration files (run in dependency order)
 │   │   ├── 000_shared_functions.sql
 │   │   ├── 001_create_schemas.sql
@@ -135,10 +135,10 @@ SQL database work. The **primary copy** of all schema definitions lives here.
 |------|---------|
 | **SCHEMA_NAMES.md** | **Canonical** 21-schema registry — single source of truth. All DDL files and docs defer to this. A human-browsable copy lives at `docs/architecture/SCHEMA_NAMES.md`. |
 | **migrations/000_shared_functions.sql** | Shared trigger functions: `ref.set_updated_at()`, `ref.check_geom_valid()`. Run after `001`. |
-| **migrations/001_create_schemas.sql** | `CREATE SCHEMA IF NOT EXISTS` for all 21 schemas + PostGIS extension. Run first. ✓ Complete. |
+| **migrations/001_create_schemas.sql** | `CREATE SCHEMA IF NOT EXISTS` for all 23 schemas + PostGIS extension. Run first. ✓ Complete. |
 | **migrations/002_ref_lookups.sql** | All `ref.*` lookup tables and seed data. ✓ Complete. |
 | **migrations/_TEMPLATE_schema.sql** | Blank DDL template: standard audit columns, GiST index, `_web` view skeleton, validity constraint. Use as starting point for `003`–`024`. |
-| **migrations/** *(003–024, not yet written)* | Full DDL for all 21 schemas — next major work item. See `docs/architecture/TerraCiv_DDL_Handoff_Report.md` for file list and dependency order. |
+| **migrations/** *(003–026, not yet written)* | Full DDL for all 23 schemas — next major work item. See `docs/architecture/TerraCiv_DDL_Handoff_Report.md` for file list and dependency order. |
 | **views/** | Reserved for `_web` view definitions (currently placeholder). |
 | **functions/** | Reserved for stored functions (parcel identify, etc.) (currently placeholder). |
 | **seeds/** | Reserved for reference/lookup data inserts (currently placeholder). |
@@ -212,8 +212,8 @@ All project documentation. Split into three tiers:
 | File | Purpose |
 |------|---------|
 | **SCHEMA_NAMES.md** | Human-browsable copy of `db/SCHEMA_NAMES.md`. If diverged, `db/SCHEMA_NAMES.md` is authoritative. |
-| **Schema_Design_Progress_Report.md** | Complete Phase 2 deliverable: all 21 schemas, ~70+ tables with columns, FK map, design decisions (20 locked), excluded layers, and next steps. Primary DDL specification. |
-| **TerraCiv_DDL_Handoff_Report.md** | DDL writing brief: locked design decisions, dependency-ordered migration file list (`000`–`024`), what NOT to do. Hand this to a database agent to generate the DDL. |
+| **Schema_Design_Progress_Report.md** | Complete Phase 2 deliverable: all 23 schemas, ~70+ tables with columns, FK map, design decisions (20 locked), excluded layers, and next steps. Primary DDL specification. |
+| **TerraCiv_DDL_Handoff_Report.md** | DDL writing brief: locked design decisions, dependency-ordered migration file list (`000`–`026`), what NOT to do. Hand this to a database agent to generate the DDL. |
 | **TerraCiv_Software_Manager_Status_Report.md** | One-page executive status: phase completion, architecture decisions summary, risks, recommended next steps. |
 | **TerraCiv_Software_Stack_Report.md** | Confirmed and locked tech stack: PostgreSQL 16 + PostGIS 3.4, pg_tileserv, pg_featureserv, Hono on Node.js LTS, SvelteKit, OpenLayers. Deferred decisions listed. |
 | **LGIM_Design_Infrastructure.md** | ESRI Local Government Information Model reference: schema patterns, PostGIS DDL examples, lookup table patterns, spatial reference strategy. Our schema deviates from LGIM but shares the same philosophy. |

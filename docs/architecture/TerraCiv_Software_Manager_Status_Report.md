@@ -12,7 +12,7 @@
 
 ## Executive summary
 
-**TerraCiv** is a reusable **PostgreSQL / PostGIS** framework for municipal GIS, with the **Town of Greeneville** as the first deployment. **Phase 1 (data inventory)** and **Phase 2 (schema architecture)** are complete: the team has cataloged a large multi-department GIS estate and locked database design (21 schemas, on the order of 70+ tables). **Implementation of the database (DDL migrations 002–024) has not started** beyond foundational files (extensions/schemas, shared functions, DDL template). **Phase 3 (ETL)** is intentionally **blocked** until core DDL exists and can be applied to `terraciv_greeneville`.
+**TerraCiv** is a reusable **PostgreSQL / PostGIS** framework for municipal GIS, with the **Town of Greeneville** as the first deployment. **Phase 1 (data inventory)** and **Phase 2 (schema architecture)** are complete: the team has cataloged a large multi-department GIS estate and locked database design (23 schemas, on the order of 70+ tables). **Implementation of the database (DDL migrations 002–024) has not started** beyond foundational files (extensions/schemas, shared functions, DDL template). **Phase 3 (ETL)** is intentionally **blocked** until core DDL exists and can be applied to `terraciv_greeneville`.
 
 **Bottom line for planning:** The project is **design-complete and implementation-early**. Near-term work is **database build-out** (SQL migrations), then **configuration and ETL**, not further architecture discovery.
 
@@ -23,7 +23,7 @@
 | Aspect | Choice |
 |--------|--------|
 | **Database** | Single database `terraciv_greeneville`, PostgreSQL **16**, PostGIS **3.4+** |
-| **Structure** | **21 PostgreSQL schemas** separating domains — see `db/SCHEMA_NAMES.md` for full registry |
+| **Structure** | **23 PostgreSQL schemas** separating domains — see `db/SCHEMA_NAMES.md` for full registry |
 | **Spatial CRS** | **Store** geometries in **EPSG:6576** (NAD83(2011) Tennessee State Plane); **publish** **EPSG:4326** to web clients via `_web` views (`ST_Transform`) |
 | **Repository layout** | **`core/`** = reusable schema, migrations, shared logic; **`deployments/greeneville/`** = town-specific configuration |
 | **Scale context** | Inventory: **~2,100 layers**, **87M+ features**, **8 departments** plus external reference data |
@@ -35,8 +35,8 @@
 | Phase | Status | Notes |
 |-------|--------|--------|
 | **1 — Data inventory** | **Complete** | Documented in `tog_gis_inventory.MD` (CRS landscape, sources, departmental coverage). |
-| **2 — Schema architecture** | **Complete** | Locked decisions in `Schema_Design_Progress_Report.md` and `TerraCiv_DDL_Handoff_Report.md` (April 25, 2026 handoff). Architecture updated to 21 schemas May 9, 2026. See `db/SCHEMA_NAMES.md`. |
-| **2 — DDL (SQL migrations)** | **In progress (early)** | `001_create_schemas.sql` (21 schemas), `000_shared_functions.sql`, and `_TEMPLATE_schema.sql` exist. Architecture updated to 21 schemas. `002`–`024` and `024_triggers.sql` are not yet written. |
+| **2 — Schema architecture** | **Complete** | Locked decisions in `Schema_Design_Progress_Report.md` and `TerraCiv_DDL_Handoff_Report.md` (April 25, 2026 handoff). Architecture updated to 23 schemas May 2026. See `db/SCHEMA_NAMES.md`. |
+| **2 — DDL (SQL migrations)** | **In progress (early)** | `001_create_schemas.sql` (23 schemas), `000_shared_functions.sql`, and `_TEMPLATE_schema.sql` exist. `002`–`024` and `024_triggers.sql` are not yet written. Two schemas added post-initial-design: `finance` (fiscal geography) and `economic` (economic development geography). Migration files 025 and 026 not yet written. |
 | **3 — ETL pipelines** | **Not started** | Blocked on applied DDL and stable table contracts. |
 | **4 — Operations / apps** | **Out of scope for this report** | Depends on Phase 3 and deployment choices (e.g. GeoServer, tiles, internal apps). |
 
@@ -58,7 +58,7 @@ These are **fixed** for Greeneville unless leadership explicitly reopens them:
 
 ## Documentation hygiene (non-blocking)
 
-- The schema count and architecture are now consistent across all documents (21 schemas, locked).
+- The schema count and architecture are now consistent across all documents (23 schemas, locked).
 - `db/SCHEMA_NAMES.md` is the single source of truth for schema names. All other files should reference it.
 - `TerraCiv_Architecture_Update_Instructions.md` was a one-time alignment runbook. It has been archived to `docs/archive/` — see `docs/archive/TerraCiv_Architecture_Update_Instructions.md`.
 
@@ -88,7 +88,7 @@ These are **fixed** for Greeneville unless leadership explicitly reopens them:
 
 | Document | Role |
 |----------|------|
-| `db/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 21 schema names |
+| `db/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 23 schema names |
 | `docs/architecture/tog_gis_inventory.md` | Phase 1 inventory and CRS summary |
 | `docs/architecture/Schema_Design_Progress_Report.md` | Table inventory, columns, FK map |
 | `docs/architecture/TerraCiv_DDL_Handoff_Report.md` | Locked decisions + migration file checklist |

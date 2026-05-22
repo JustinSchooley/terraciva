@@ -468,7 +468,7 @@ Per the TerraCiv project charter, the schema separates into two tiers:
 
 -   deployments/greeneville/ --- Operational tables: fire hydrants, GFD zones, utility networks, dispatch sectors, street lights, school demographics. Join to framework tables via parcel ID or spatial relationship.
 
-> **8.3 Schema Domain Map** (Updated 2026-05-09 — 21 schemas, see `db/SCHEMA_NAMES.md`)
+> **8.3 Schema Domain Map** (Updated 2026-05-09 — 23 schemas as of May 2026, see `db/SCHEMA_NAMES.md`)
 
   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   **Schema (PostgreSQL)**     **Core Tables (core/)**                                       **Greeneville Tables (deployments/)**

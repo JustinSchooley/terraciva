@@ -18,7 +18,7 @@ TerraCiv is a reusable PostGIS enterprise GIS framework for municipal government
 | Phase | Status |
 |-------|--------|
 | Phase 1 — Data Inventory | **Complete.** ~2,100 layers, 87M+ features, 8 departments cataloged. |
-| Phase 2 — Schema Architecture | **Complete.** 21 schemas, ~70+ tables, all design decisions locked. Architecture updated from original 14-schema design. See `db/SCHEMA_NAMES.md` for canonical registry. |
+| Phase 2 — Schema Architecture | **Complete.** 23 schemas, ~70+ tables, all design decisions locked. Architecture updated from original 14-schema design. See `db/SCHEMA_NAMES.md` for canonical registry. |
 | Phase 2 — DDL Writing | **Not started. This is your task.** |
 | Phase 3 — ETL Pipelines | Blocked by DDL completion. |
 
@@ -131,10 +131,10 @@ These are implementation details that support the locked design decisions above.
 
 ---
 
-## 4. Schema Architecture — 21 PostgreSQL Schemas
+## 4. Schema Architecture — 23 PostgreSQL Schemas
 
 ```
-terraciv_greeneville — 21 PostgreSQL Schemas
+terraciv_greeneville — 23 PostgreSQL Schemas
 
 Schema                  Domain
 ----------------------  ------------------------------------------------------------------
@@ -154,7 +154,11 @@ utilities_electric      Street lights, poles, substations, fiber, LED index
 public_safety           Fire/police zones, station operational detail + periodic reports
 emergency_management    Evacuation routes, shelters, hazmat routes, critical infra
 facilities              Physical asset anchor: facility points + area polygons
+finance                 Fiscal geography: tax districts, TIF zones, special assessment
+                        areas, CIP project locations, billing service areas
 education               Schools, school zones (expandable to libraries, higher ed)
+economic                Economic development: business locations, corridors, enterprise
+                        zones, opportunity zones, downtown districts, tourism districts
 recreation              Parks (polygons), trails, open space
 solid_waste             Landfill enterprise, recycling centers, waste infrastructure
 census                  Tracts, block groups, blocks, redistricting
@@ -236,6 +240,8 @@ db/migrations/
 ├── 020_solid_waste.sql          — landfill boundary, cells, leachate, gas, monitoring, recycling_centers
 ├── 021_census.sql               — tracts, block groups, blocks, redistricting
 ├── 022_basemap.sql              — building footprints, contours, lidar_tiles catalog, elevation surfaces
+├── 025_economic.sql             — economic schema — business locations, corridors, enterprise/opportunity zones (not yet written)
+├── 026_finance.sql              — finance schema — tax districts, TIF zones, special assessment districts, CIP projects (not yet written)
 ├── 023_web_views.sql            — All _web views (WHERE valid_to IS NULL + ST_Transform 4326)
 └── 024_triggers.sql             — BEFORE UPDATE triggers on all tables (function in 000_shared_functions.sql)
 ```
@@ -250,7 +256,7 @@ Read these in this order. They are all available as project knowledge files.
 |----------|----------|-----------------|-----------------|
 | **1 — REQUIRED** | `Schema_Design_Progress_Report.md` | Complete table inventory by schema, column definitions for backbone tables, all design decisions, FK map, excluded layers | **This is your primary specification.** Every table, column, geometry type, and FK is defined here. |
 | **2 — REQUIRED** | `tog_gis_inventory.MD` | Full Phase 1 inventory — all source layers, CRS landscape, authoritative source per department, proposed schema domain map, special handling items | Needed to understand source data formats, feature counts, CRS transformations, and which layers map to which tables. |
-| **3 — REQUIRED** | `db/SCHEMA_NAMES.md` | Canonical schema name registry — all 21 schemas, governing rules, migration file order | Single source of truth for schema names. Check before writing any DDL. |
+| **3 — REQUIRED** | `db/SCHEMA_NAMES.md` | Canonical schema name registry — all 23 schemas, governing rules, migration file order | Single source of truth for schema names. Check before writing any DDL. |
 | **4 — REFERENCE** | `LGIM_Design_Infrastructure.md` | ESRI Local Government Information Model reference — schema patterns, PostGIS DDL examples, lookup table patterns, spatial reference strategy | Design pattern reference. Our schema deviates from LGIM (different schema names, EPSG:6576 not 4326 for storage) but shares the same philosophy. |
 | **5 — REFERENCE** | `docs/DIRECTORY_STRUCTURE.md` | Repository layout, core vs deployment rules, file locations | Tells you where to put the DDL files (`db/migrations/`) and the rules for what belongs in core vs deployments. |
 | **6 — REFERENCE** | `framework-training-guidance-document.pdf` | FGDC/ANSI NSDI Framework Data Content Standards guidance | National standards context. Reference only — do not redesign the schema to match NSDI; our schema is already finalized. |
@@ -271,6 +277,8 @@ Read these in this order. They are all available as project knowledge files.
 - **Do not forget FK column indexes.** PostgreSQL auto-indexes the referenced (PK)
   side, NOT the referencing (FK) side.
 - **Do not create schemas not in `db/SCHEMA_NAMES.md`.** That file is locked.
+- **`finance` schema does NOT store** individual tax bills, payment records, GL codes, fund balances, or any data that belongs in the accounting/ERP system. It holds spatial representations of fiscal geography only.
+- **`economic` schema does NOT duplicate** `planning` (draft/proposed layers) or `administrative` (adopted regulatory boundaries). It holds economic development program geography managed by the ED/Planning department.
 
 ---
 

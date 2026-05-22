@@ -2,7 +2,7 @@
 ## Phase 2: PostGIS Database Schema Design
 
 > **Session Date:** April 18, 2026
-> **Status:** Schema architecture complete and finalized. 21 schemas locked.
+> **Status:** Schema architecture complete and finalized. 23 schemas locked.
 > Architecture updated from original 14-schema design. See `db/SCHEMA_NAMES.md`
 > for canonical schema registry. Ready for DDL migration writing.
 > **Next Phase:** Write DDL migrations (002–024) → begin ETL pipeline (Phase 3)
@@ -137,10 +137,10 @@ CREATE UNIQUE INDEX uq_<table>_current
 
 ## 5. Schema Namespace Architecture
 
-21 PostgreSQL schemas in `terraciv_greeneville`:
+23 PostgreSQL schemas in `terraciv_greeneville`:
 
 ```
-terraciv_greeneville — 21 PostgreSQL Schemas
+terraciv_greeneville — 23 PostgreSQL Schemas
 
 Schema                  Domain
 ----------------------  ------------------------------------------------------------------
@@ -160,7 +160,11 @@ utilities_electric      Street lights, poles, substations, fiber, LED index
 public_safety           Fire/police zones, station operational detail + periodic reports
 emergency_management    Evacuation routes, shelters, hazmat routes, critical infra
 facilities              Physical asset anchor: facility points + area polygons
+finance                 Fiscal geography: tax districts, TIF zones, special assessment
+                        areas, CIP project locations, billing service areas
 education               Schools, school zones (expandable to libraries, higher ed)
+economic                Economic development: business locations, corridors, enterprise
+                        zones, opportunity zones, downtown districts, tourism districts
 recreation              Parks (polygons), trails, open space
 solid_waste             Landfill enterprise, recycling centers, waste infrastructure
 census                  Tracts, block groups, blocks, redistricting
@@ -497,6 +501,47 @@ polygon and a `file_path` column pointing to the file on disk or object storage.
 
 ---
 
+### `economic`
+
+**Status:** Schema added — DDL not yet written.  
+**Owning department:** Planning / Economic Development  
+**Migration file:** `db/migrations/025_economic.sql` (not yet written)
+
+**Planned tables (preliminary):**
+- `economic.business_locations` — geocoded business points, NAICS code, license status
+- `economic.commercial_corridors` — named commercial corridor polygons
+- `economic.enterprise_zones` — state/federal enterprise zone boundaries
+- `economic.opportunity_zones` — federal opportunity zone census tract polygons
+- `economic.downtown_districts` — downtown development authority district boundaries
+- `economic.tourism_districts` — tourism promotion zone boundaries
+
+**Key FKs:** `cadastral.parcels` (parcel_pin), `administrative.boundaries` (boundary_id)  
+**Notes:** Geometry stored in EPSG:6576. `_web` views expose EPSG:4326. Distinct from
+`planning` schema (draft/proposed) and `administrative` schema (adopted regulatory).
+Business point data is operationally sensitive — RBAC tier 2 minimum for write access.
+
+---
+
+### `finance`
+
+**Status:** Schema added — DDL not yet written.  
+**Owning department:** Finance Department  
+**Migration file:** `db/migrations/026_finance.sql` (not yet written)
+
+**Planned tables (preliminary):**
+- `finance.tax_districts` — tax district polygons with mill rate and effective date
+- `finance.special_assessment_districts` — SAD boundaries with assessment type
+- `finance.tif_zones` — Tax Increment Financing zone polygons with TIF plan reference
+- `finance.cip_projects` — Capital Improvement Program project point/polygon locations
+- `finance.billing_service_areas` — utility billing service area polygons
+
+**Key FKs:** `cadastral.parcels` (parcel_pin), `administrative.boundaries` (boundary_id)  
+**Notes:** Geometry stored in EPSG:6576. `_web` views expose EPSG:4326. No individual
+tax bill or payment records — those remain in the accounting system. No PII.
+Finance Dept is the authoritative data owner; GIS role is spatial representation only.
+
+---
+
 ## 7. Cross-Schema Relationship Map
 
 ```
@@ -592,7 +637,7 @@ All open questions from the original schema design session are now resolved:
 1. **Write DDL** — in dependency order per `db/SCHEMA_NAMES.md` migration file list
 2. **Write `db/migrations/`** — versioned SQL files:
    - `000_shared_functions.sql` — shared functions (`ref.set_updated_at()`, `ref.check_geom_valid()`)
-   - `001_create_schemas.sql` — 21 schemas (complete ✓)
+   - `001_create_schemas.sql` — 23 schemas (complete ✓)
    - `002_ref_lookups.sql` — start here for next DDL session
    - `003_cadastral.sql`
    - `004_administrative.sql`
@@ -630,10 +675,10 @@ All reference material is in `terraciv/docs/architecture/`:
 | `tog_gis_inventory.MD` | Full Phase 1 inventory — all source layers, CRS landscape, authoritative source table, proposed schema domain map, special handling items |
 | `LGIM_Design_Infrastructure.md` | ESRI Local Government Information Model reference — schema patterns, PostGIS DDL examples, spatial reference strategy, migration checklist |
 | `Schema_Design_Progress_Report.md` | This document |
-| `db/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 21 schema names |
+| `db/SCHEMA_NAMES.md` | Canonical schema name registry — single source of truth for all 23 schema names |
 
 ---
 
 *Generated from TerraCiv schema design session — April 18, 2026*
-*Architecture finalized May 9, 2026 — 21 schemas locked*
+*Architecture finalized May 9, 2026 — 23 schemas locked (finance + economic added May 2026)*
 *Repository: `OneDrive - TOWN OF GREENEVILLE\code\repos\terraciv`*
