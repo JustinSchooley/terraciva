@@ -6,4 +6,4 @@ The live database uses five lifecycle schemas instead: `staging`, `operational`,
 
 `SCHEMA_NAMES.md` here is the old registry that used to live in `db/`. `SCHEMA_NAMES.architecture.md` is the docs copy that used to live in `docs/architecture/`. The `db/` copy was authoritative when both were current.
 
-`002_ref_lookups.sql` is kept intact. Do not run it against `tog_gis`. Its lookup rows are to be ported into a later migration.
+`002_ref_lookups.sql` is kept intact. Do not run it against `tog_gis`. Its tables and seed rows are ported by `db/migrations/009_roles_catalog_lookups.sql`.

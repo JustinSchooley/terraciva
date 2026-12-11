@@ -139,7 +139,8 @@ SQL database work. The **primary copy** of all schema definitions lives here.
 | **migrations/002_edit_history.sql** | `archive.edit_history` and `archive.log_edit()`. |
 | **migrations/003_ref_tables.sql** | `ref.layer_catalog`, `ref.ordinance`, `ref.etl_run_log`. |
 | **migrations/004_promote_functions.sql** | `ref.cleanse_geom()`, `ref.safe_date()`, `ref.promote_layer()`, `ref.try_promote_layer()`. |
-| **docs/archive/23-schema/** | Retired 23-schema DDL, including `002_ref_lookups.sql`. Not applied to `tog_gis`. Lookups there are to be ported later. |
+| **migrations/005_quarantine_duplicates.sql** through **009_roles_catalog_lookups.sql** | Cleanup, web reader, regional clip, roles, and the lookup port. See `db/SCHEMA_NAMES.md`. |
+| **docs/archive/23-schema/** | Retired 23-schema DDL, including `002_ref_lookups.sql`. Do not run that file against `tog_gis`. Its lookups are ported by `009`. |
 | **views/** | Reserved for `_web` view definitions (currently placeholder). |
 | **functions/** | Reserved for stored functions (parcel identify, etc.) (currently placeholder). |
 | **seeds/** | Reserved for reference/lookup data inserts (currently placeholder). |

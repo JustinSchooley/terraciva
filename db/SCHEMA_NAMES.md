@@ -24,5 +24,10 @@ The runner applies `NNN_name.sql` in name order. Files `005`–`008` are not in 
 | `002_edit_history.sql` | `archive.edit_history` and `archive.log_edit()`. |
 | `003_ref_tables.sql` | `ref.layer_catalog`, `ref.ordinance`, `ref.etl_run_log`. |
 | `004_promote_functions.sql` | `ref.cleanse_geom()`, `ref.safe_date()`, `ref.promote_layer()`, `ref.try_promote_layer()`. |
+| `005_quarantine_duplicates.sql` | Moves exact operational copies to `staging.<table>__duplicates`. Shared geometries with different attributes stay, and are counted in `ref.dup_geometry_review`. |
+| `006_quarantine_outside_points.sql` | Moves point features, and `bldg_footprint`, outside the county plus 1 mile to `staging.<table>__outside`. |
+| `007_web_schema.sql` | Schema `web` and NOLOGIN role `web_reader` with USAGE on `web` only. |
+| `008_clip_regional_layers.sql` | Removes rows outside the county envelope plus 1 mile from the four regional layers, after copying them to `staging.<table>__outside`. |
+| `009_roles_catalog_lookups.sql` | NOLOGIN groups `gis_read`, `gis_editor`, `gis_etl`, `gis_admin`; LOGIN `qgis_read`; catalog publish columns; lookup port; `feature_count` refresh. |
 
-Lookup rows from the archived `002_ref_lookups.sql` are not loaded by these files. Port them in a later migration. Do not run the archived file against `tog_gis`.
+`009` ports the archived lookup file: 26 code lists plus `coordinate_systems`, `organizations`, and `municipalities`. Do not run `docs/archive/23-schema/002_ref_lookups.sql` against `tog_gis`. The `qgis_read` password is set at apply time and is not stored in the migration.
