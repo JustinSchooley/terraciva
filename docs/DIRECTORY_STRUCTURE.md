@@ -2,7 +2,7 @@
 
 This document is a **map of the `terraciv` repository** for use as project context (for example in Cursor or Claude). It describes the layout of **Git-tracked files** and what each file is for. Paths are relative to the repository root unless noted.
 
-> **Last updated:** 2026-05-22 — reflects post-reorganization monorepo structure (`db/`, `etl/`, `api/`, `web/`).
+> **Last updated:** 2026-12-11 — five lifecycle schemas in `db/migrations/`; the 23-schema DDL is in `docs/archive/23-schema/`.
 
 ---
 
@@ -24,17 +24,22 @@ terraciv/
 ├── setup-structure.ps1             # Legacy bootstrap script (pre-reorganization; leave alone)
 │
 ├── db/                             # PostgreSQL / PostGIS database work
-│   ├── SCHEMA_NAMES.md             # Canonical schema name registry — 23 schemas, locked
-│   ├── migrations/                 # DDL migration files (run in dependency order)
-│   │   ├── 000_shared_functions.sql
-│   │   ├── 001_create_schemas.sql
-│   │   ├── 002_ref_lookups.sql
-│   │   └── _TEMPLATE_schema.sql
+│   ├── SCHEMA_NAMES.md             # Canonical schema name registry — 5 lifecycle schemas
+│   ├── migrations/                 # DDL migration files (run in name order)
+│   │   ├── 001_foundation.sql
+│   │   ├── 002_edit_history.sql
+│   │   ├── 003_ref_tables.sql
+│   │   └── 004_promote_functions.sql
 │   ├── views/                      # _web view definitions (placeholder)
 │   ├── functions/                  # Stored functions (placeholder)
 │   └── seeds/                      # Reference / lookup data inserts (placeholder)
 │
-├── etl/                            # Python ETL package (empty stubs — Phase 3)
+├── etl/                            # Load/promote scripts plus a Python package skeleton
+│   ├── load_staging.ps1
+│   ├── promote_layers.ps1
+│   ├── run_migration.ps1
+│   ├── qa_report.sql
+│   ├── manifest.csv
 │   ├── __init__.py
 │   ├── cleaners/__init__.py
 │   ├── pipelines/__init__.py
@@ -133,12 +138,12 @@ SQL database work. The **primary copy** of all schema definitions lives here.
 
 | File | Purpose |
 |------|---------|
-| **SCHEMA_NAMES.md** | **Canonical** 21-schema registry — single source of truth. All DDL files and docs defer to this. A human-browsable copy lives at `docs/architecture/SCHEMA_NAMES.md`. |
-| **migrations/000_shared_functions.sql** | Shared trigger functions: `ref.set_updated_at()`, `ref.check_geom_valid()`. Run after `001`. |
-| **migrations/001_create_schemas.sql** | `CREATE SCHEMA IF NOT EXISTS` for all 23 schemas + PostGIS extension. Run first. ✓ Complete. |
-| **migrations/002_ref_lookups.sql** | All `ref.*` lookup tables and seed data. ✓ Complete. |
-| **migrations/_TEMPLATE_schema.sql** | Blank DDL template: standard audit columns, GiST index, `_web` view skeleton, validity constraint. Use as starting point for `003`–`024`. |
-| **migrations/** *(003–026, not yet written)* | Full DDL for all 23 schemas — next major work item. See `docs/architecture/TerraCiv_DDL_Handoff_Report.md` for file list and dependency order. |
+| **SCHEMA_NAMES.md** | **Canonical** registry for the five lifecycle schemas (`staging`, `operational`, `ref`, `archive`, `web`). |
+| **migrations/001_foundation.sql** | PostGIS, the five schemas, and `ref.set_updated_at()`. Run first. |
+| **migrations/002_edit_history.sql** | `archive.edit_history` and `archive.log_edit()`. |
+| **migrations/003_ref_tables.sql** | `ref.layer_catalog`, `ref.ordinance`, `ref.etl_run_log`. |
+| **migrations/004_promote_functions.sql** | `ref.cleanse_geom()`, `ref.safe_date()`, `ref.promote_layer()`, `ref.try_promote_layer()`. |
+| **docs/archive/23-schema/** | Retired 23-schema DDL, including `002_ref_lookups.sql`. Not applied to `tog_gis`. Lookups there are to be ported later. |
 | **views/** | Reserved for `_web` view definitions (currently placeholder). |
 | **functions/** | Reserved for stored functions (parcel identify, etc.) (currently placeholder). |
 | **seeds/** | Reserved for reference/lookup data inserts (currently placeholder). |
@@ -147,11 +152,16 @@ SQL database work. The **primary copy** of all schema definitions lives here.
 
 ## `etl/`
 
-Python ETL package. All modules are **empty stubs** — implementation is Phase 3, blocked on DDL completion.
+Town GIS load and promote scripts, plus a Python package skeleton. The Python modules are still empty. The PowerShell scripts and `manifest.csv` load `staging` and promote into `operational` and `archive`.
 
 | File | Purpose |
 |------|---------|
-| **`__init__.py`** | Package marker. |
+| **load_staging.ps1** | Loads manifest rows with disposition promote, archive, or stage into `staging`. |
+| **promote_layers.ps1** | Cleanses staging and copies layers into `operational` or `archive`. |
+| **run_migration.ps1** | Backup, migrations, load, promote, and QA in one command. |
+| **qa_report.sql** | Post-run checks for projection, validity, rejects, and the catalog. |
+| **manifest.csv** | One row per source dataset: disposition, target name, and why. |
+| **`__init__.py`** | Package marker. The Python subpackages are still empty. |
 | **cleaners/`__init__.py`** | Ingest → clean transforms (geometry validity, CRS reprojection, field normalization). |
 | **pipelines/`__init__.py`** | Pipeline orchestration — wires cleaners → validators → loaders. |
 | **validators/`__init__.py`** | Pre-load validation rules (geometry checks, FK integrity). |
@@ -199,7 +209,7 @@ Per-municipality YAML configuration. **Rule:** nothing in `db/`, `etl/`, `api/`,
 | File | Purpose |
 |------|---------|
 | **_template/config.yaml** | Template: `municipality`, `coordinate_reference_system`, `database`, `parcel_id`, and empty `data_sources` map. Copy per new municipality. |
-| **greeneville/config.yaml** | Town of Greeneville, TN: FIPS state **47**, county **059**, place **31280**; working CRS **EPSG:6576**; database `terraciv_greeneville`; `data_sources` to be completed after DDL is applied. |
+| **greeneville/config.yaml** | Town of Greeneville, TN: FIPS state **47**, county **059**, place **31280**; working and storage CRS **EPSG:6576**; database `tog_gis`. |
 
 ---
 
@@ -211,11 +221,10 @@ All project documentation. Split into three tiers:
 
 | File | Purpose |
 |------|---------|
-| **SCHEMA_NAMES.md** | Human-browsable copy of `db/SCHEMA_NAMES.md`. If diverged, `db/SCHEMA_NAMES.md` is authoritative. |
-| **Schema_Design_Progress_Report.md** | Complete Phase 2 deliverable: all 23 schemas, ~70+ tables with columns, FK map, design decisions (20 locked), excluded layers, and next steps. Primary DDL specification. |
+| **Schema_Design_Progress_Report.md** | Phase 2 write-up of the retired 23-schema design. The live registry is `db/SCHEMA_NAMES.md` (five schemas). The old registry is in `docs/archive/23-schema/`. |
 | **TerraCiv_DDL_Handoff_Report.md** | DDL writing brief: locked design decisions, dependency-ordered migration file list (`000`–`026`), what NOT to do. Hand this to a database agent to generate the DDL. |
 | **TerraCiv_Software_Manager_Status_Report.md** | One-page executive status: phase completion, architecture decisions summary, risks, recommended next steps. |
-| **TerraCiv_Software_Stack_Report.md** | Confirmed and locked tech stack: PostgreSQL 16 + PostGIS 3.4, pg_tileserv, pg_featureserv, Hono on Node.js LTS, SvelteKit, OpenLayers. Deferred decisions listed. |
+| **TerraCiv_Software_Stack_Report.md** | Earlier stack note. The live target is PostgreSQL 17 and PostGIS 3.7, with pg_tileserv, pg_featureserv, Hono on Node.js LTS, SvelteKit, and OpenLayers. |
 | **LGIM_Design_Infrastructure.md** | ESRI Local Government Information Model reference: schema patterns, PostGIS DDL examples, lookup table patterns, spatial reference strategy. Our schema deviates from LGIM but shares the same philosophy. |
 | **tog_gis_inventory.md** | Full Phase 1 GIS data inventory: ~2,100 layers, 87M+ features across 8 departments + external reference data, CRS landscape, authoritative source resolution, schema domain map. |
 

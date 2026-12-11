@@ -18,12 +18,12 @@
 
 | Component        | Choice                        | Rationale                                           |
 |------------------|-------------------------------|-----------------------------------------------------|
-| Database         | PostgreSQL 16 + PostGIS 3.4   | Industry standard for spatial data                  |
+| Database         | PostgreSQL 17 + PostGIS 3.7   | Industry standard for spatial data                  |
 | File Formats     | GeoPackage (primary), Shapefile (legacy compat) | OGC standard, single-file, SQLite-based  |
 | ETL Language     | Python 3.12+                  | Best GIS library ecosystem                          |
 | ETL Libraries    | geopandas, fiona, shapely, pyproj | Standard spatial Python stack                  |
 | Working CRS      | EPSG:6576 (NAD83(2011) / Tennessee State Plane) | State plane for Tennessee projects  |
-| Storage CRS      | EPSG:4326 (WGS 84)           | Standard for storage, convert on query              |
+| Storage CRS      | EPSG:6576 (NAD83(2011) / Tennessee State Plane) | Stored in the working CRS; web views can transform to 4326 |
 | Version Control  | Git + GitHub                  | Code, schema, docs, configs                         |
 | File Storage     | OneDrive                      | Reference library, raw data, large files            |
 
@@ -37,7 +37,7 @@
 |----------------------|----------------------------|----------------------------------|
 | Display / branding   | TerraCiv                   | "Built with TerraCiv"            |
 | Repository           | terraciv                   | github.com/user/terraciv         |
-| Database name        | terraciv_[town]            | terraciv_greeneville             |
+| Database name        | tog_gis                    | tog_gis                          |
 | OneDrive root        | TerraCiv                   | OneDrive\TerraCiv                |
 | Python package       | terraciv                   | from terraciv.etl import ...     |
 

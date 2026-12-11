@@ -12,14 +12,15 @@ A reusable PostgreSQL + PostGIS GIS database framework for municipal governments
 - Raw GIS data stays in its existing location on OneDrive — not copied into the repo
 
 ### Naming
-- Display: **TerraCiv** | Repo: **terraciv** | Database: **terraciv_greeneville** | Python: **terraciv**
+- Display: **TerraCiv** | Repo: **terraciv** | Database: **tog_gis** | Python: **terraciv**
 
 ### Tech Stack
-- PostgreSQL 16 + PostGIS 3.4
+- PostgreSQL 17 + PostGIS 3.7
 - Python 3.12+ (geopandas, fiona, shapely, pyproj)
 - GeoPackage (primary), Shapefile (legacy)
 - Working CRS: EPSG:6576 (NAD83(2011) / Tennessee State Plane)
-- Storage CRS: EPSG:4326 (WGS 84)
+- Storage CRS: EPSG:6576 (NAD83(2011) / Tennessee State Plane)
+- Schemas: five lifecycle schemas (`staging`, `operational`, `ref`, `archive`, `web`), not the retired 21/23-schema design
 
 ### Project Structure (what setup-structure.ps1 creates)
 ```
@@ -41,7 +42,7 @@ terraciv/
 
 ### Greeneville Config (deployments/greeneville/config.yaml)
 - FIPS: State 47, County 059, Place 31280
-- Database: terraciv_greeneville
+- Database: tog_gis
 - Data sources: empty until discovery script runs
 
 ## Files Created and Ready to Use

@@ -16,7 +16,7 @@ coordinate_reference_system:
 database:
   host: "localhost"
   port: 5432
-  name: "terraciv_greeneville"
+  name: "tog_gis"
   schema: "public"
 
 parcel_id:

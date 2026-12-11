@@ -32,13 +32,13 @@ foreach ($p in $initPaths) {
 
 $filePath = Join-Path $BasePath "deployments\_template\config.yaml"
 if (-not (Test-Path $filePath)) {
-    '# ============================================`n# TerraCiv - Deployment Config Template`n# ============================================`n# Copy deployments/_template/ to deployments/[your-town]/`n# and fill in values after running the discovery script.`n`nmunicipality:`n  name: ""`n  state: ""`n  fips_state: ""`n  fips_county: ""`n  fips_place: ""`n`ncoordinate_reference_system:`n  working_crs: ""`n  storage_crs: "EPSG:4326"`n`ndatabase:`n  host: "localhost"`n  port: 5432`n  name: ""`n  schema: "public"`n`nparcel_id:`n  format_regex: ""`n  description: ""`n  source_column: ""`n`n# Data source paths and field mappings are added after`n# running the discovery script against your existing data.`ndata_sources: {}' | Set-Content -Path $filePath -Encoding UTF8
+    '# ============================================`n# TerraCiv - Deployment Config Template`n# ============================================`n# Copy deployments/_template/ to deployments/[your-town]/`n# and fill in values after running the discovery script.`n`nmunicipality:`n  name: ""`n  state: ""`n  fips_state: ""`n  fips_county: ""`n  fips_place: ""`n`ncoordinate_reference_system:`n  working_crs: ""`n  storage_crs: "EPSG:6576"`n`ndatabase:`n  host: "localhost"`n  port: 5432`n  name: ""`n  schema: "public"`n`nparcel_id:`n  format_regex: ""`n  description: ""`n  source_column: ""`n`n# Data source paths and field mappings are added after`n# running the discovery script against your existing data.`ndata_sources: {}' | Set-Content -Path $filePath -Encoding UTF8
     Write-Host "  Created: deployments\_template\config.yaml" -ForegroundColor Yellow
 }
 
 $filePath = Join-Path $BasePath "deployments\greeneville\config.yaml"
 if (-not (Test-Path $filePath)) {
-    '# ============================================`n# TerraCiv - Greeneville, TN`n# ============================================`n`nmunicipality:`n  name: "Greeneville"`n  state: "TN"`n  fips_state: "47"`n  fips_county: "059"         # Greene County`n  fips_place: "31280"`n`ncoordinate_reference_system:`n  working_crs: "EPSG:6576"   # NAD83(2011) / Tennessee State Plane`n  storage_crs: "EPSG:4326"   # WGS 84`n`ndatabase:`n  host: "localhost"`n  port: 5432`n  name: "terraciv_greeneville"`n  schema: "public"`n`nparcel_id:`n  format_regex: ""            # Fill after discovery`n  description: ""`n  source_column: ""           # Fill after discovery`n`n# Fill after running discovery script`ndata_sources: {}' | Set-Content -Path $filePath -Encoding UTF8
+    '# ============================================`n# TerraCiv - Greeneville, TN`n# ============================================`n`nmunicipality:`n  name: "Greeneville"`n  state: "TN"`n  fips_state: "47"`n  fips_county: "059"         # Greene County`n  fips_place: "31280"`n`ncoordinate_reference_system:`n  working_crs: "EPSG:6576"   # NAD83(2011) / Tennessee State Plane`n  storage_crs: "EPSG:6576"   # NAD83(2011) Tennessee State Plane`n`ndatabase:`n  host: "localhost"`n  port: 5432`n  name: "tog_gis"`n  schema: "public"`n`nparcel_id:`n  format_regex: ""            # Fill after discovery`n  description: ""`n  source_column: ""           # Fill after discovery`n`n# Fill after running discovery script`ndata_sources: {}' | Set-Content -Path $filePath -Encoding UTF8
     Write-Host "  Created: deployments\greeneville\config.yaml" -ForegroundColor Yellow
 }
 
@@ -56,7 +56,7 @@ if (-not (Test-Path $filePath)) {
 
 $filePath = Join-Path $BasePath ".env.example"
 if (-not (Test-Path $filePath)) {
-    '# TerraCiv - Environment Variables`n`n# Database connection`nDB_HOST=localhost`nDB_PORT=5432`nDB_NAME=terraciv_greeneville`nDB_USER=gis_admin`nDB_PASSWORD=changeme`n`n# Path to existing GIS data`nGIS_DATA_PATH=' | Set-Content -Path $filePath -Encoding UTF8
+    '# TerraCiv - Environment Variables`n`n# Database connection`nDB_HOST=localhost`nDB_PORT=5432`nDB_NAME=tog_gis`nDB_USER=gis_admin`nDB_PASSWORD=changeme`n`n# Path to existing GIS data`nGIS_DATA_PATH=' | Set-Content -Path $filePath -Encoding UTF8
     Write-Host "  Created: .env.example" -ForegroundColor Yellow
 }
 

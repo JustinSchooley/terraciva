@@ -8,7 +8,7 @@ First deployment: **Town of Greeneville, Tennessee**.
 | Folder | Contents |
 |--------|----------|
 | `db/` | PostgreSQL/PostGIS migrations, views, functions, seeds |
-| `etl/` | Python ETL package — data cleaning, transformation, loading |
+| `etl/` | Town GIS load and promote scripts, plus the Python package skeleton |
 | `api/` | Backend API — Hono on Node.js LTS (TypeScript) |
 | `web/` | Frontend — SvelteKit + TypeScript + OpenLayers |
 | `deployments/` | Deployment-specific configuration (per municipality) |
@@ -18,7 +18,7 @@ First deployment: **Town of Greeneville, Tennessee**.
 
 | Layer | Technology |
 |---|---|
-| Database | PostgreSQL 16 + PostGIS 3.4 |
+| Database | PostgreSQL 17 + PostGIS 3.7 |
 | GIS services | pg_tileserv + pg_featureserv |
 | ETL | Python (cleaners, pipelines, validators) |
 | API | Hono on Node.js LTS (TypeScript) |
@@ -32,11 +32,10 @@ See `docs/architecture/TerraCiv_Software_Manager_Status_Report.md` for current p
 
 See `docs/architecture/TerraCiv_Software_Stack_Report.md` for the confirmed tech stack.
 
-See `db/SCHEMA_NAMES.md` for the canonical 21-schema registry.
+See `db/SCHEMA_NAMES.md` for the five lifecycle schemas (`staging`, `operational`, `ref`, `archive`, `web`).
 
 ## Development Status
 
-Phase 1 (data inventory) and Phase 2 (schema architecture) are complete.
-DDL migrations 002–024 are in progress. Frontend and API scaffolding are placeholders.
+Phase 1 (data inventory) is complete. The live schema is five lifecycle schemas in `db/migrations/001`–`004`. The old 23-schema files are in `docs/archive/23-schema/`. Frontend and API scaffolding are placeholders.
 
 Initial deployment target: internal read-only map viewer.
