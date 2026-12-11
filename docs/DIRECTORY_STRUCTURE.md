@@ -79,16 +79,12 @@ terraciv/
 │   ├── DIRECTORY_STRUCTURE.md      # This file
 │   ├── PROJECT_CHARTER.md          # Vision, stack, phases, core vs deployment rules
 │   ├── GIT_HISTORY.md              # Explains initial Git/GitHub history
-│   ├── architecture/               # Current authoritative design documents
-│   │   ├── SCHEMA_NAMES.md         # Human-browsable copy of db/SCHEMA_NAMES.md
-│   │   ├── Schema_Design_Progress_Report.md
-│   │   ├── TerraCiv_DDL_Handoff_Report.md
-│   │   ├── TerraCiv_Software_Manager_Status_Report.md
-│   │   ├── TerraCiv_Software_Stack_Report.md
-│   │   ├── LGIM_Design_Infrastructure.md
+│   ├── architecture/               # Current inventory
 │   │   └── tog_gis_inventory.md
+│   ├── reports/                    # Dated run reports
 │   ├── reference/                  # Static reference material (gitignored binaries)
 │   ├── archive/                    # Retired / superseded documents
+│   │   ├── 23-schema/              # Retired DDL and the 23-schema design reports
 │   │   ├── TerraCiv_Architecture_Update_Instructions.md
 │   │   ├── TERRACIV_REPO_UPDATE_INSTRUCTIONS.md
 │   │   ├── TERRACIV_STATUS_2026-05-09.md
@@ -124,7 +120,7 @@ terraciv/
 
 | File | Purpose |
 |------|---------|
-| **README.md** | Monorepo overview: folder structure table, tech stack table, quick-start pointers to `db/SCHEMA_NAMES.md`, `docs/architecture/TerraCiv_Software_Stack_Report.md`, and `docs/architecture/TerraCiv_Software_Manager_Status_Report.md`. |
+| **README.md** | Monorepo overview: folder structure table, tech stack table, and pointers to `db/SCHEMA_NAMES.md` and `docs/architecture/tog_gis_inventory.md`. |
 | **requirements.txt** | Pinned Python dependencies for the ETL stack: **fiona**, **geopandas**, **pyogrio**, **pyproj**, **shapely**, **tabulate**, and transitive pins. |
 | **setup-structure.ps1** | Legacy bootstrap script from before the reorganization. Leave in place — do not re-run against the current repo. |
 | **.env.example** | Documents expected environment variables: `DB_*` connection strings and `GIS_DATA_PATH`. Real `.env` is gitignored. |
@@ -217,21 +213,21 @@ Per-municipality YAML configuration. **Rule:** nothing in `db/`, `etl/`, `api/`,
 
 All project documentation. Split into three tiers:
 
-### `docs/architecture/` — Current authoritative design documents
+### `docs/architecture/` — Current inventory
 
 | File | Purpose |
 |------|---------|
-| **Schema_Design_Progress_Report.md** | Phase 2 write-up of the retired 23-schema design. The live registry is `db/SCHEMA_NAMES.md` (five schemas). The old registry is in `docs/archive/23-schema/`. |
-| **TerraCiv_DDL_Handoff_Report.md** | DDL writing brief: locked design decisions, dependency-ordered migration file list (`000`–`026`), what NOT to do. Hand this to a database agent to generate the DDL. |
-| **TerraCiv_Software_Manager_Status_Report.md** | One-page executive status: phase completion, architecture decisions summary, risks, recommended next steps. |
-| **TerraCiv_Software_Stack_Report.md** | Earlier stack note. The live target is PostgreSQL 17 and PostGIS 3.7, with pg_tileserv, pg_featureserv, Hono on Node.js LTS, SvelteKit, and OpenLayers. |
-| **LGIM_Design_Infrastructure.md** | ESRI Local Government Information Model reference: schema patterns, PostGIS DDL examples, lookup table patterns, spatial reference strategy. Our schema deviates from LGIM but shares the same philosophy. |
 | **tog_gis_inventory.md** | Full Phase 1 GIS data inventory: ~2,100 layers, 87M+ features across 8 departments + external reference data, CRS landscape, authoritative source resolution, schema domain map. |
 
 ### `docs/archive/` — Retired / superseded documents
 
 | File | Purpose |
 |------|---------|
+| **23-schema/Schema_Design_Progress_Report.md** | Phase 2 write-up of the retired 23-schema design. The live registry is `db/SCHEMA_NAMES.md`. |
+| **23-schema/TerraCiv_DDL_Handoff_Report.md** | DDL writing brief for the retired design: locked decisions and the old `000`–`026` file list. |
+| **23-schema/TerraCiv_Software_Manager_Status_Report.md** | Earlier one-page status. Superseded by the five-schema work. |
+| **23-schema/TerraCiv_Software_Stack_Report.md** | Earlier stack note. The live target is PostgreSQL 17 and PostGIS 3.7. |
+| **23-schema/LGIM_Design_Infrastructure.md** | ESRI Local Government Information Model reference. The live schema does not follow LGIM names. |
 | **TerraCiv_Architecture_Update_Instructions.md** | One-time alignment runbook used to update schema count from 14→21. Archived — complete. |
 | **TERRACIV_REPO_UPDATE_INSTRUCTIONS.md** | Prior repo update instructions. Superseded by the 2026-05-19 reorganization. |
 | **TERRACIV_STATUS_2026-05-09.md** | Point-in-time status snapshot. Superseded by `TerraCiv_Software_Manager_Status_Report.md`. |

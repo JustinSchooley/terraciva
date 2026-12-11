@@ -28,9 +28,7 @@ First deployment: **Town of Greeneville, Tennessee**.
 
 ## Quick Start
 
-See `docs/architecture/TerraCiv_Software_Manager_Status_Report.md` for current project status.
-
-See `docs/architecture/TerraCiv_Software_Stack_Report.md` for the confirmed tech stack.
+See `docs/architecture/tog_gis_inventory.md` for the phase 1 data inventory.
 
 See `db/SCHEMA_NAMES.md` for the five lifecycle schemas (`staging`, `operational`, `ref`, `archive`, `web`).
 
