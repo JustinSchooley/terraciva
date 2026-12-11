@@ -1,0 +1,786 @@
+id,disposition,source_type,source_path,layer,staging_table,target_schema,target_table,geom_type,source_epsg,crs_evidence,crs_action,clip,rename,track_history,domain,source_authority,feature_count_hint,notes
+L001,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/current-zoning-4-2-25/zoning_districts.shp,,current_zoning_4_2_25__zoning_districts,operational,zoning_district,MultiPolygon,2274,prj,relabel,,rezone_dat:rezone_date;district_l:district_link;classifica:classification;longitude:label_x;latitude:label_y,yes,zoning,Town,126,"Newest zoning file found (saved 2025-04-02, 126 districts). Rezonings after that date are not in any source file."
+L002,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Zoning_Districts,,,,MultiPolygon,2274,geodatabase definition,relabel,,,,zoning,Town,,"Same 126 districts; table last saved 2025-03-25, older than the 4-2-25 shapefile."
+L003,archive,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Zoning Districts Archive/25GRN-ZON00003 (3-25-25)/zoning_districts.shp,,x25grn_zon00003_3_25_25__zoning_districts,archive,zoning_district_20250325,MultiPolygon,2274,prj,relabel,,rezone_dat:rezone_date;district_l:district_link;classifica:classification;longitude:label_x;latitude:label_y,,zoning,Town,125,Snapshot tied to case 25GRN-ZON00003.
+L004,archive,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Zoning Districts Archive/24GRN-ZON00022 (1-14-2025)/zoning_districts_1_14_25.shp,,x24grn_zon00022_1_14_2025__zoning_districts_1_14_25,archive,zoning_district_20250114,MultiPolygon,2274,prj,relabel,,rezone_dat:rezone_date;district_l:district_link;classifica:classification;longitude:label_x;latitude:label_y,,zoning,Town,124,Snapshot tied to case 24GRN-ZON00022.
+L005,archive,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Zoning Districts Archive/Zoning 8-27-24/Zoning.shp,,zoning_8_27_24__zoning,archive,zoning_district_20240827,MultiPolygon,2274,prj,relabel,,rezone_dat:rezone_date;district_l:district_link;classifica:classification;longitude:label_x;latitude:label_y,,zoning,Town,124,Dated snapshot.
+L006,archive,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Zoning Districts Archive/Greeneville_Zoning_7_14_23.shp,,zoning_districts_archive__greeneville_zoning_7_14_23,archive,zoning_district_20230714,MultiPolygon,2274,prj,relabel,,date_rezon:rezone_date,,zoning,Town,127,Dated snapshot.
+L007,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/airport-overlay/aod_raca.shp,,airport_overlay__aod_raca,operational,zoning_airport_overlay,MultiPolygon,2274,prj,relabel,,,yes,zoning,Town,4,Airport overlay (RACA). Shapefile export dated Oct 2026.
+L008,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/HistoricZoning.shp,,historic_main_st_dist__historiczoning,operational,zoning_historic_district,MultiPolygon,2274,prj,relabel,,,yes,zoning,Town,1,2013 vintage; confirm still current.
+L009,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Gateway_Overlay_Districts,land_use_mapping__gateway_overlay_districts,,,MultiLineString,4269,geodatabase definition,transform,,,,plan,Town,,"Stored as street lines, not polygons; adoption status unknown."
+L010,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Proposed_Gateway_Overlay_Districts,land_use_mapping__proposed_gateway_overlay_districts,,,MultiLineString,4269,geodatabase definition,transform,,,,plan,Town,,Proposed; stays in staging.
+L011,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Greeneville_Town_Limits,land_use_mapping__greeneville_town_limits,operational,bound_town_limits,MultiPolygon,2274,geodatabase definition,relabel,,,yes,boundaries,Town,,Geodatabase copy is newer than the 2023 shapefile.
+L012,promote,shp,(2) GREENE COUNTY/2026-06-29_greene/County.shp,,x2026_06_29_greene__county,operational,bound_county,MultiPolygon,2274,prj,relabel,,,,boundaries,Greene County,1,From the June 2026 county export.
+L013,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Tusculum_Boundary,land_use_mapping__tusculum_boundary,operational,bound_tusculum,MultiPolygon,2274,geodatabase definition,relabel,,,,boundaries,Greene County,,
+L014,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Mosheim_Boundary,land_use_mapping__mosheim_boundary,operational,bound_mosheim,MultiPolygon,2274,geodatabase definition,relabel,,,,boundaries,Greene County,,
+L015,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Baileyton_Boundary,land_use_mapping__baileyton_boundary,operational,bound_baileyton,MultiPolygon,2274,geodatabase definition,relabel,,,,boundaries,Greene County,,
+L016,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Greeneville_UGB,land_use_mapping__greeneville_ugb,operational,bound_growth_boundary_greeneville,MultiLineString,2274,geodatabase definition,relabel,,,,boundaries,Town,,"Stored as lines (CAD-derived, has Z); not a polygon."
+L017,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Boundaries/Tusculum_UGB.shp,,boundaries__tusculum_ugb,operational,bound_growth_boundary_tusculum,MultiLineString,2274,prj,relabel,,,,boundaries,Greene County,1,
+L018,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Boundaries/Mosheim_UGB.shp,,boundaries__mosheim_ugb,operational,bound_growth_boundary_mosheim,MultiLineString,2274,prj,relabel,,,,boundaries,Greene County,1,
+L019,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Wards/Wards.gdb,Voting_Wards,wards__voting_wards,operational,bound_voting_ward,MultiPolygon,2274,geodatabase definition,relabel,,,,boundaries,Town,,
+L020,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Greeneville_Airport_Area,land_use_mapping__greeneville_airport_area,operational,bound_airport_area,MultiPolygon,2274,geodatabase definition,relabel,,,,boundaries,Town,,
+L021,promote,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/school-zones/gcs_school_zones.shp,,school_zones__gcs_school_zones,operational,edu_school_zone,MultiPolygon,2274,prj,relabel,,,,education,Greeneville City Schools,4,Newer than the 2016 SchoolZones layer.
+L022,promote,shp,(2) GREENE COUNTY/2026-06-29_greene/parcels_cama_a.shp,,x2026_06_29_greene__parcels_cama_a,operational,parcel_boundary,MultiPolygon,2274,prj,relabel,,,,cadastral,Greene County Assessor,43427,June 2026 export with CAMA attributes; PARID is the join key.
+L023,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,greeneville_911_address_points,land_use_mapping__greeneville_911_address_points,operational,address_point,Point,6576,geodatabase definition,relabel,,,,addressing,Greene County 911,,"NG911 address points, town extract, already EPSG:6576."
+L024,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Building_footprints,land_use_mapping__building_footprints,operational,bldg_footprint,MultiPolygon,2274,geodatabase definition,relabel,,,,structures,Town,,Geometry only. New prefix bldg_ needs your approval.
+L025,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Greeneville_911Centerlines,public_works__greeneville_911centerlines,operational,road_centerline,MultiLineString,2274,geodatabase definition,relabel,,,,transportation,Greene County 911,,Town extract of 911 centerlines.
+L026,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,greeneville_rds_maintenance,public_works__greeneville_rds_maintenance,operational,road_town_maintained,MultiLineString,2274,geodatabase definition,relabel,,,,transportation,Town,,"Town-maintained streets (adds STREET, MAIN_STAT)."
+L027,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,EOP,public_works__eop,operational,road_edge_of_pavement,MultiLineString,2274,geodatabase definition,relabel,,,,transportation,Town,,Byte-identical in size to curb; check they are not the same lines.
+L028,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,curb,public_works__curb,operational,road_curb,MultiLineString,2274,geodatabase definition,relabel,,,,transportation,Town,,
+L029,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Sidewalks,public_works__sidewalks,operational,road_sidewalk,MultiLineString,2274,coordinate range (no projection defined),relabel,,,,transportation,Town,,No projection defined; assigned from coordinate range.
+L030,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Crosswalks,public_works__crosswalks,operational,road_crosswalk,MultiLineString,2274,coordinate range (no projection defined),relabel,,,,transportation,Town,,No projection defined; assigned from coordinate range.
+L031,promote,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sidewalks/Ramps.shp,,sidewalks__ramps,operational,road_curb_ramp,Point,2274,coordinate range (no .prj),relabel,,,,transportation,Town,332,No .prj; assigned from coordinate range.
+L032,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Guardrail,public_works__guardrail,operational,road_guardrail,MultiLineString,2274,coordinate range (no projection defined),relabel,,,,transportation,Town,,No projection defined; assigned from coordinate range.
+L033,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,TrafficLights,public_works__trafficlights,operational,road_traffic_signal,Point,2274,geodatabase definition,relabel,,,,transportation,Town,,
+L034,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Parking,public_works__parking,operational,road_parking_lot,MultiPolygon,2274,coordinate range (no projection defined),relabel,,,,transportation,Town,,No projection defined; assigned from coordinate range.
+L035,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Alleys,land_use_mapping__alleys,operational,road_alley,MultiPolygon,2274,coordinate range (no projection defined),relabel,,,,transportation,Town,,No projection defined; assigned from coordinate range.
+L036,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Railroad/RR_Greene.shp,,railroad__rr_greene,operational,road_railroad,MultiLineString,2274,prj,relabel,,,,transportation,External,1,
+L037,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Railroad/RR_ROW_Greene.shp,,railroad__rr_row_greene,operational,road_railroad_row,MultiPolygon,2274,prj,relabel,,,,transportation,External,6,
+L038,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Trans_Airport_Runway,public_works__trans_airport_runway,operational,road_airport_runway,MultiPolygon,4269,geodatabase definition,transform,,,,transportation,External,,Source in NAD83 geographic (4269); reprojected.
+L039,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Storm_Drains,public_works__storm_drains,operational,storm_drain_line,MultiLineString,2274,coordinate range (no projection defined),relabel,,,,stormwater,Town,,No projection defined; assigned from coordinate range.
+L040,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Storm_Structure,public_works__storm_structure,operational,storm_structure,Point,2274,coordinate range (no projection defined),relabel,,,,stormwater,Town,,No projection defined; assigned from coordinate range.
+L041,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Culverts,public_works__culverts,operational,storm_culvert,Point,2274,coordinate range (no projection defined),relabel,,,,stormwater,Town,,No projection defined; assigned from coordinate range.
+L042,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Ditches,public_works__ditches,operational,storm_ditch,MultiLineString,2274,coordinate range (no projection defined),relabel,,,,stormwater,Town,,No projection defined; assigned from coordinate range.
+L043,promote,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Permanent_Stormwater_Controls,public_works__permanent_stormwater_controls,operational,storm_control,Point,2274,coordinate range (no projection defined),relabel,,,,stormwater,Town,,No projection defined; assigned from coordinate range.
+L044,promote,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Outfalls.shp,,storm_drainage__outfalls,operational,storm_outfall,Point,2274,coordinate range (no .prj),relabel,,,,stormwater,Town,172,No .prj; assigned from coordinate range.
+L045,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Water_Mains.shp,,gwc_shape_3_25_25__water_mains,operational,water_main,MultiLineString,2274,prj,relabel,,,,utilities,Greeneville Water Commission,2417,Reference copy; edits go back to GWC.
+L046,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Water_Hydrants.shp,,gwc_shape_3_25_25__water_hydrants,operational,water_hydrant,Point,2274,prj,relabel,,,,utilities,Greeneville Water Commission,1166,Reference copy.
+L047,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/WaterValves.shp,,gwc_shape_3_25_25__watervalves,operational,water_valve,Point,2274,prj,relabel,,,,utilities,Greeneville Water Commission,2216,Reference copy.
+L048,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/wLateralLine_Merge.shp,,gwc_shape_3_25_25__wlateralline_merge,operational,water_lateral,MultiLineString,2274,prj,relabel,,,,utilities,Greeneville Water Commission,144,Reference copy.
+L049,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Water_Network_Structures.shp,,gwc_shape_3_25_25__water_network_structures,operational,water_structure,Point,2274,prj,relabel,,,,utilities,Greeneville Water Commission,6,Reference copy.
+L050,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Sewer_Gravity_Mains.shp,,gwc_shape_3_25_25__sewer_gravity_mains,operational,sewer_gravity_main,MultiLineString,2274,prj,relabel,,,,utilities,Greeneville Water Commission,3459,Reference copy.
+L051,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Sewer_Pressurized_Mains.shp,,gwc_shape_3_25_25__sewer_pressurized_mains,operational,sewer_pressurized_main,MultiLineString,2274,prj,relabel,,,,utilities,Greeneville Water Commission,24,Reference copy.
+L052,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Sanitary_Sewer_Manholes.shp,,gwc_shape_3_25_25__sanitary_sewer_manholes,operational,sewer_manhole,Point,2274,prj,relabel,,,,utilities,Greeneville Water Commission,3462,Reference copy.
+L053,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Sanitary_Sewer_Pumps.shp,,gwc_shape_3_25_25__sanitary_sewer_pumps,operational,sewer_pump,Point,2274,prj,relabel,,,,utilities,Greeneville Water Commission,55,Reference copy.
+L054,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/Pump_stations.shp,,gwc_shape_3_25_25__pump_stations,operational,sewer_pump_station,MultiPolygon,2274,prj,relabel,,,,utilities,Greeneville Water Commission,25,Reference copy.
+L055,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/ssCleanOut.shp,,gwc_shape_3_25_25__sscleanout,operational,sewer_cleanout,Point,2274,prj,relabel,,,,utilities,Greeneville Water Commission,51,Reference copy.
+L056,promote,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/ssLateralLine.shp,,gwc_shape_3_25_25__sslateralline,operational,sewer_lateral,MultiLineString,2274,prj,relabel,,,,utilities,Greeneville Water Commission,29,Reference copy.
+L057,promote,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,GFD_Zones,gfd__gfd_zones,operational,fire_response_zone,MultiPolygon,2274,geodatabase definition,relabel,,,,public_safety,Greeneville Fire Department,,
+L058,promote,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,gfd_facilities,gfd__gfd_facilities,operational,fire_station,Point,2274,geodatabase definition,relabel,,,,public_safety,Greeneville Fire Department,,
+L059,promote,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,volunteer_stations,gfd__volunteer_stations,operational,fire_volunteer_station,Point,2274,geodatabase definition,relabel,,,,public_safety,Greene County,,
+L060,promote,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,fire_hyrdants_2023,gfd__fire_hyrdants_2023,operational,fire_hydrant_flow_test,Point,2274,geodatabase definition,relabel,,,,public_safety,Greeneville Fire Department,,Flow-test records (2023). GWC hydrants are the asset layer.
+L061,promote,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,PoliceDept,gpd__policedept,operational,le_station,Point,2274,geodatabase definition,relabel,,,,public_safety,Greeneville Police Department,,
+L062,promote,shp,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/3 Dispatch Sectors/GPD_Dispatch_Zones.shp,,x3_dispatch_sectors__gpd_dispatch_zones,operational,le_dispatch_zone,MultiPolygon,2274,prj,relabel,,,,public_safety,Greeneville Police Department,3,
+L063,promote,shp,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/3 Dispatch Sectors/LawEnforcementSectors_8_18_23.shp,,x3_dispatch_sectors__lawenforcementsectors_8_18_23,operational,le_sector,MultiPolygon,2274,prj,relabel,,,,public_safety,Greeneville Police Department,11,Dated 8-18-23.
+L064,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_FLD_HAZ_AR.shp,,greene_county_fema__s_fld_haz_ar,operational,flood_hazard_area,MultiPolygon,4269,prj,transform,,,,environment,FEMA,424,FIRM data effective 2011-06-23 (per metadata file name). Check FEMA NFHL for newer LOMRs.
+L065,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_FLD_HAZ_LN.shp,,greene_county_fema__s_fld_haz_ln,operational,flood_hazard_line,MultiLineString,4269,prj,transform,,,,environment,FEMA,1218,
+L066,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_BFE.shp,,greene_county_fema__s_bfe,operational,flood_base_flood_elevation,MultiLineString,4269,prj,transform,,,,environment,FEMA,158,
+L067,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_FIRM_PAN.shp,,greene_county_fema__s_firm_pan,operational,flood_firm_panel,MultiPolygon,4269,prj,transform,,,,environment,FEMA,88,
+L068,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_LOMR.shp,,greene_county_fema__s_lomr,operational,flood_lomr,MultiPolygon,4269,prj,transform,,,,environment,FEMA,2,
+L069,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_XS.shp,,greene_county_fema__s_xs,operational,flood_cross_section,MultiLineString,4269,prj,transform,,,,environment,FEMA,65,
+L070,promote,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,TOG_Streams,hydrology__tog_streams,operational,hydro_stream,MultiLineString,2274,geodatabase definition,relabel,,,,environment,Town,,
+L071,promote,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,Nolichucky,hydrology__nolichucky,operational,hydro_nolichucky_river,MultiPolygon,2274,geodatabase definition,relabel,,,,environment,Town,,
+L072,promote,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,NHDFlowline,hydrology__nhdflowline,operational,hydro_nhd_flowline,MultiLineString,2274,geodatabase definition,relabel,,,,environment,USGS,,
+L073,promote,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,NHDWaterbody,hydrology__nhdwaterbody,operational,hydro_nhd_waterbody,MultiPolygon,2274,geodatabase definition,relabel,,,,environment,USGS,,
+L074,promote,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,NHDArea,hydrology__nhdarea,operational,hydro_nhd_area,MultiPolygon,2274,geodatabase definition,relabel,,,,environment,USGS,,
+L075,promote,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Wetlands/TN_shapefile_wetlands/TN_Wetlands.shp,,tn_shapefile_wetlands__tn_wetlands,operational,env_wetland,MultiPolygon,5070,prj,transform,county,,,environment,US Fish & Wildlife Service (NWI),245092,Statewide file; clipped to the county extent at load.
+L076,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Parks,land_use_mapping__parks,operational,rec_park,MultiPolygon,2274,geodatabase definition,relabel,,,,recreation,Town,,Geometry only in this copy; Civics/Parks.shp has attributes but is older.
+L077,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,park_facilities,land_use_mapping__park_facilities,operational,rec_facility,MultiPolygon,2274,geodatabase definition,relabel,,,,recreation,Town,,
+L078,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Trails_and_Greenways,land_use_mapping__trails_and_greenways,operational,rec_trail,MultiLineString,2274,geodatabase definition,relabel,,,,recreation,Town,,
+L079,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Sports_Fields,land_use_mapping__sports_fields,operational,rec_sports_field,Point,2274,geodatabase definition,relabel,,,,recreation,Town,,
+L080,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/parks_rec.gdb,recreation_area,parks_rec__recreation_area,operational,rec_recreation_area,MultiPolygon,6576,geodatabase definition,relabel,,,,recreation,Town,,
+L081,promote,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Government/TownGovt.shp,,government__towngovt,operational,facility_town_government,Point,2274,prj,relabel,,,,facilities,Town,22,
+L082,promote,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,City_Schools,schools__city_schools,operational,edu_school_city,Point,2274,geodatabase definition,relabel,,,,education,Greeneville City Schools,,
+L083,promote,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,County_Schools,schools__county_schools,operational,edu_school_county,Point,2274,geodatabase definition,relabel,,,,education,Greene County Schools,,Geometry only.
+L084,promote,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,Other_schools,schools__other_schools,operational,edu_school_other,Point,2274,geodatabase definition,relabel,,,,education,Various,,Geometry only.
+L085,promote,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Wards/Wards.gdb,Polling_Locations_Greeneville,wards__polling_locations_greeneville,operational,bound_polling_location,Point,3857,geodatabase definition,transform,,,,boundaries,Greene County Election Commission,,Source in web mercator (3857); reprojected.
+L086,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Alleys/Alleys.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Alleys); assumed copy.
+L087,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Boundaries/Greene County Boundary.shp,,boundaries__greene_county_boundary,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L088,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Boundaries/Greeneville_Town_Limits.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Greeneville_Town_Limits); assumed copy.
+L089,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Boundaries/Greeneville_Town_Limits/Greeneville_Town_Limits.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Boundaries/Greeneville_Town_Limits.shp (assumed copy; verify by hash).
+L090,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Building Footprints/Building_footprints.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Building_footprints); assumed copy.
+L091,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Business & Industry/Business_Industry.shp,,business_industry__business_industry,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L092,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/PVS_14_v1_tabblock2010_47059.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L093,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/PVS_14_v1_tabblock_47059.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L094,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/block_lines.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L095,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/blocks.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L096,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/city00.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L097,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/composite_lines.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L098,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/composite_polys.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L099,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/county.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L100,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/railroads.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L101,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/roads.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L102,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_arealm.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L103,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_areawater.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L104,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_bg00.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L105,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_cousub.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L106,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_cousub00.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L107,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_edges.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L108,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_pointlm.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L109,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_tabblock.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L110,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_tabblock00.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L111,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_tract00.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L112,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/tl_2008_47059_vtd00.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L113,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/water_lines.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L114,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2008/water_polys.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L115,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2013-2014/Greene_County_census_blocks.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L116,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2013-2014/ccd.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L117,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2013-2014/censustracts.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L118,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2013-2014/tgr47059colblk.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L119,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Census Data/Greene 2013-2014/vtd.shp,,,,,,,,,,,,,,,2008-2014 Census files; download current TIGER/Line if needed.
+L120,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Churches/Churches 2013/Churches.shp,,churches_2013__churches,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L121,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Contours/Contour2.shp,,,,,,,,,,,,,,,Very large elevation layer; load separately if needed.
+L122,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Contours/Contours10_Clip.shp,,,,,,,,,,,,,,,Very large elevation layer; load separately if needed.
+L123,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/FTDD/RRTP.shp,,ftdd__rrtp,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L124,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Depot_Parking_Spaces.shp,,parking_lots__depot_parking_spaces,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L125,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Free_Parking.shp,,parking_lots__free_parking,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L126,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Leased_Parking.shp,,parking_lots__leased_parking,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L127,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Parking.shp,,,,,,,,,,,,,,,Same name as a loaded source (Public Works.gdb#Parking); assumed copy.
+L128,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Parking_Spaces.shp,,parking_lots__parking_spaces,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L129,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/c2_Hour_Parking.shp,,parking_lots__c2_hour_parking,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L130,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Civics/Parks.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Parks); assumed copy.
+L131,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Civics/Sports_Fields.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Sports_Fields); assumed copy.
+L132,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Disturbed_Area.shp,,parks_recreation__disturbed_area,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L133,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/DogParkTopoCutline.shp,,parks_recreation__dogparktopocutline,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L134,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Historic.shp,,parks_recreation__historic,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L135,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Parcels.shp,,parks_recreation__parcels,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L136,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Parks.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Parks); assumed copy.
+L137,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Parkserve/Points.shp,,parkserve__points,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L138,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Parkserve/Rec_Facilities.shp,,parkserve__rec_facilities,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L139,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Parkserve/Trails_and_Greenways.shp,,,,,,,,,,,,,,,Same name as a loaded source (Land Use & Mapping.gdb#Trails_and_Greenways); assumed copy.
+L140,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Recreation.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L141,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Topo10.shp,,,,,,,,,,,,,,,Contours clipped for a park project.
+L142,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Topo2.shp,,,,,,,,,,,,,,,Contours clipped for a park project.
+L143,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Const_Entrance.shp,,volleyball__const_entrance,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L144,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Const_Exit.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L145,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Disturbed_Area.shp,,volleyball__disturbed_area,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L146,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Drainage_Area.shp,,volleyball__drainage_area,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L147,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/P_Courts.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/DogParkTopoCutline.shp (assumed copy; verify by hash).
+L148,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Silt_Fence.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/DogParkTopoCutline.shp (assumed copy; verify by hash).
+L149,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Topsoil.shp,,volleyball__topsoil,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L150,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/TN 911 Address DB/addresses 7-24 shape/address_tn_7_24.shp,,,,,,,,,,,,,,,Statewide address file (2 GB); the town extract is loaded instead.
+L151,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/TN LiDAR Data/2016 East TN State DEM/Tile_Index.shp,,,,,,,,,,,,,,,LiDAR tile index (raster catalog).
+L152,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/HistZoningParcels.shp,,historic_main_st_dist__histzoningparcels,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L153,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/HistoricZoningParcels.shp,,historic_main_st_dist__historiczoningparcels,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L154,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/MSPAB.shp,,historic_main_st_dist__mspab,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L155,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/Main_Street_Parcels.shp,,historic_main_st_dist__main_street_parcels,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L156,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/NRHDB.shp,,historic_main_st_dist__nrhdb,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L157,skip,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Historic & Main St Dist/NewHistoricZoning.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L158,stage,shp,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Zoning/Zoning Districts Archive/SpecialDistricts.shp,,zoning_districts_archive__specialdistricts,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L159,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Crosswalks.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L160,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Culverts.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L161,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Ditches.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L162,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/EOP.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L163,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_Co_Route_features.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L164,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Road_Segment.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L165,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Roadway_Description_Geometrics.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L166,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Traffic.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L167,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greeneville_911Centerlines.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L168,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Guardrail.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L169,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/I_81.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L170,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/North_American_Highways.shp,,,,,,,,,,,,,,,Continental roads; out of scope.
+L171,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Crosswalks.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Crosswalks.shp (assumed copy; verify by hash).
+L172,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Culverts.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Culverts.shp (assumed copy; verify by hash).
+L173,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Ditches.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Ditches.shp (assumed copy; verify by hash).
+L174,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/EOP.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/EOP.shp (assumed copy; verify by hash).
+L175,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Greene_Co_Route_features.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_Co_Route_features.shp (assumed copy; verify by hash).
+L176,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Greene_County_Road_Segment.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Road_Segment.shp (assumed copy; verify by hash).
+L177,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Greene_County_Roadway_Description_Geometrics.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Roadway_Description_Geometrics.shp (assumed copy; verify by hash).
+L178,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Greene_County_Traffic.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Traffic.shp (assumed copy; verify by hash).
+L179,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Greeneville_911Centerlines.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greeneville_911Centerlines.shp (assumed copy; verify by hash).
+L180,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Guardrail.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Guardrail.shp (assumed copy; verify by hash).
+L181,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/I_81.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/I_81.shp (assumed copy; verify by hash).
+L182,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/North_American_Highways.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/North_American_Highways.shp (assumed copy; verify by hash).
+L183,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Parking.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L184,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Permanent_Stormwater_Controls.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L185,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Polygon.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L186,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Polyline.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L187,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Pump_Stations.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L188,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/RR_ROW_Greene.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L189,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Recycling_Centers.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L190,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Roads_Function_Class.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Road_Segment.shp (assumed copy; verify by hash).
+L191,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Sanitary_Lines.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L192,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Sidewalks.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L193,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/State_Routes.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L194,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Storm_Drain.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L195,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Storm_Drains.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L196,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Storm_Structure.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L197,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/TrafficLights.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L198,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Trans_Airport_Runway.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L199,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/US_Routes.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L200,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/curb.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/EOP.shp (assumed copy; verify by hash).
+L201,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/greene_centerlines_911.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L202,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/greeneville_rds_maintenance.shp,,,,,,,,,,,,,,,Export copy of Public Works layers (same names as Public Works.gdb).
+L203,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Parking.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Parking.shp (assumed copy; verify by hash).
+L204,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Permanent_Stormwater_Controls.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Permanent_Stormwater_Controls.shp (assumed copy; verify by hash).
+L205,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Polygon.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Polygon.shp (assumed copy; verify by hash).
+L206,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Polyline.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Polyline.shp (assumed copy; verify by hash).
+L207,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Pump_Stations.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Pump_Stations.shp (assumed copy; verify by hash).
+L208,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/RR_ROW_Greene.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/RR_ROW_Greene.shp (assumed copy; verify by hash).
+L209,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Recycling_Centers.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Recycling_Centers.shp (assumed copy; verify by hash).
+L210,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Roads_Function_Class.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greene_County_Road_Segment.shp (assumed copy; verify by hash).
+L211,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Sanitary_Lines.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Sanitary_Lines.shp (assumed copy; verify by hash).
+L212,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Sidewalks.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Sidewalks.shp (assumed copy; verify by hash).
+L213,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/State_Routes.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/State_Routes.shp (assumed copy; verify by hash).
+L214,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Storm_Drain.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Storm_Drain.shp (assumed copy; verify by hash).
+L215,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Storm_Drains.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Storm_Drains.shp (assumed copy; verify by hash).
+L216,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Storm_Structure.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Storm_Structure.shp (assumed copy; verify by hash).
+L217,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/TrafficLights.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/TrafficLights.shp (assumed copy; verify by hash).
+L218,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Trans_Airport_Runway.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/Trans_Airport_Runway.shp (assumed copy; verify by hash).
+L219,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/US_Routes.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/US_Routes.shp (assumed copy; verify by hash).
+L220,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/curb.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/EOP.shp (assumed copy; verify by hash).
+L221,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/greene_centerlines_911.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/greene_centerlines_911.shp (assumed copy; verify by hash).
+L222,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/greeneville_rds_maintenance.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/greeneville_rds_maintenance.shp (assumed copy; verify by hash).
+L223,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Parking Lots/Parking.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Parking.shp (assumed copy; verify by hash).
+L224,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Recycling/Recycling_Centers.shp,,recycling__recycling_centers,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L225,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sanitary/Line.shp,,sanitary__line,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L226,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sanitary/Pump_Stations.shp,,,,,,,,,,,,,,,Same name as a loaded source (Pump_stations.shp); assumed copy.
+L227,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sanitary/Sanitary_Lines.shp,,sanitary__sanitary_lines,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L228,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sidewalks/Ditches.shp,,,,,,,,,,,,,,,Copy of Public Works.gdb layers (same names).
+L229,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sidewalks/Sidewalks.shp,,,,,,,,,,,,,,,Copy of Public Works.gdb layers (same names).
+L230,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sidewalks/Storm_Drains.shp,,,,,,,,,,,,,,,Copy of Public Works.gdb layers (same names).
+L231,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Sidewalks/Storm_Structure.shp,,,,,,,,,,,,,,,Copy of Public Works.gdb layers (same names).
+L232,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Backup/Greeneville_Parcels.shp,,,,,,,,,,,,,,,Backup copy.
+L233,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Curb_Points.shp,,spraying__curb_points,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L234,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Curbs.shp,,spraying__curbs,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L235,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Greeneville_Parcels.shp,,,,,,,,,,,,,,,Old parcel copy used for a spraying project.
+L236,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Index100.shp,,,,,,,,,,,,,,,Map sheet index.
+L237,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Spray_Points.shp,,spraying__spray_points,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L238,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Spraying/Spraying_dwg Polyline.shp,,spraying__spraying_dwg_polyline,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L239,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Draiange_Complaints.SHP,,storm_drainage__draiange_complaints,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L240,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Export_Output.shp,,,,,,,,,,,,,,,Geoprocessing output.
+L241,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Point_ge.shp,,,,,,,,,,,,,,,CAD export points.
+L242,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Point_ge1.shp,,,,,,,,,,,,,,,CAD export points.
+L243,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Point_ge2.shp,,,,,,,,,,,,,,,CAD export points.
+L244,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Point_ge3.shp,,,,,,,,,,,,,,,CAD export points.
+L245,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Point_ge4.shp,,,,,,,,,,,,,,,CAD export points.
+L246,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Point_ge5.shp,,,,,,,,,,,,,,,CAD export points.
+L247,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Storm_Drain.shp,,storm_drainage__storm_drain,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L248,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Storm_Drains.shp,,,,,,,,,,,,,,,Same name as a loaded source (Public Works.gdb#Storm_Drains); assumed copy.
+L249,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/drain_ease.shp,,storm_drainage__drain_ease,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L250,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/drainage.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/Export_Output.shp (assumed copy; verify by hash).
+L251,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/stormdrains.shp,,storm_drainage__stormdrains,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L252,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Storm Drainage/text_line_line_none.shp,,,,,,,,,,,,,,,"CAD annotation, not data."
+L253,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Stormwater/Culverts.shp,,,,,,,,,,,,,,,Same name as a loaded source (Public Works.gdb#Culverts); assumed copy.
+L254,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Stormwater/Permanent_Stormwater_Controls.shp,,,,,,,,,,,,,,,Same name as a loaded source (Public Works.gdb#Permanent_Stormwater_Controls); assumed copy.
+L255,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Stormwater/Violations.shp,,stormwater__violations,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L256,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Parking Lots/Parking.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Greeneville Parking Authority/Parking Lots/Parking.shp (assumed copy; verify by hash).
+L257,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/911 Centerlines/911_Centerlines_2024.shp,,,,,,,,,,,,,,,Statewide centerlines; the town extract is loaded instead.
+L258,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/911 Centerlines/Zip 911 Centerlines/911_Centerlines_2024.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/911 Centerlines/911_Centerlines_2024.shp (assumed copy; verify by hash).
+L259,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/911 Centerlines/greeneCountyCenterlines/greene_centerlines_911.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Novo Export/greene_centerlines_911.shp (assumed copy; verify by hash).
+L260,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Greeneville 911 Centerlines 8-9-24/Greeneville_911Centerlines.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Novo Export/Greeneville_911Centerlines.shp (assumed copy; verify by hash).
+L261,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Greeneville Maintained Roads 911 Centerlines/Maintained Roads (No State Roads)/greeneville_rds_maintenance.shp,,,,,,,,,,,,,,,Same name as a loaded source (Public Works.gdb#greeneville_rds_maintenance); assumed copy.
+L262,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Greeneville Maintained Roads 911 Centerlines/greeneville_rds_maintenance.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Greeneville Maintained Roads 911 Centerlines/Maintained Roads (No State Roads)/greeneville_rds_maintenance.shp (assumed copy; verify by hash).
+L263,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/North_American_Roads_data/North_American_Highways.shp,,,,,,,,,,,,,,,Continental roads; out of scope.
+L264,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/North_American_Roads_data/tl_2017_us_primaryroadsdata/tl_2017_us_primaryroads.shp,,,,,,,,,,,,,,,National roads; out of scope.
+L265,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Crosswalks.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L266,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Curb_Clip.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L267,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/EChurchSt.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L268,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/EOP.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L269,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Educational_Corridor.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L270,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Flashing_Signal.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L271,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Gass Drive/GassDr.SHP,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L272,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/GreeneRoads.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L273,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Greeneville_EOP.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L274,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Greeneville_Streets.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L275,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Guardrail.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L276,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/I-81.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L277,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Jeff Woods Memorial Drive/JWMD.SHP,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L278,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/LimitIntersections.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L279,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/MILE_MAR.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L280,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/New_Sidewalks.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L281,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Proposed_Roads.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L282,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Roads.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L283,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Roads_1.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L284,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/State_Routes.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L285,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/Tusculum View Extension/TuscViewExt.SHP,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L286,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/UST.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L287,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/US_Routes.shp,,,,,,,,,,,,,,,"In an ""Old Files"" folder; superseded."
+L288,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/curb.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/Old Files/EOP.shp (assumed copy; verify by hash).
+L289,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/TDOT/Greene Co_Road Segment/Greene_County_Road_Segment.shp,,greene_co_road_segment__greene_county_road_segment,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L290,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/TDOT/Greene Co_Roadway Description_Geometics/Greene_County_Roadway_Description_Geometrics.shp,,greene_co_roadway_description_geometics__greene_county_,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L291,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/TDOT/Greene Co_Route Feature/Greene_Co_Route_features.shp,,greene_co_route_feature__greene_co_route_features,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L292,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Streets/TDOT/Greene Co_Traffic/Greene_County_Traffic.shp,,greene_co_traffic__greene_county_traffic,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L293,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Traffic Lights/Study_Line.shp,,traffic_lights__study_line,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L294,skip,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Traffic Lights/TrafficLights.shp,,,,,,,,,,,,,,,Same name as a loaded source (Public Works.gdb#TrafficLights); assumed copy.
+L295,stage,shp,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Transportation/Traffic Lights/Tusculum_Signal.shp,,traffic_lights__tusculum_signal,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L296,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_bfe.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L297,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_firm_pan.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L298,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_fld_haz_ar.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L299,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_fld_haz_ln.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L300,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_gen_struct.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L301,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_label_ld.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L302,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_label_pt.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L303,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_perm_bmk.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L304,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_pol_ar.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L305,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_pol_ln.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L306,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_quad_index.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L307,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_wtr_ar.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L308,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_wtr_ln.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L309,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Flood Map Data/s_xs.shp,,,,,,,,,,,,,,,2013 town clip of the 2011 FIRM; the Greene County FEMA files are loaded instead.
+L310,stage,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_GEN_STRUCT.shp,,greene_county_fema__s_gen_struct,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L311,stage,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_POL_AR.shp,,greene_county_fema__s_pol_ar,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L312,stage,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_STN_START.shp,,greene_county_fema__s_stn_start,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L313,stage,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_WTR_AR.shp,,greene_county_fema__s_wtr_ar,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L314,stage,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/FEMA/Greene County FEMA/S_WTR_LN.shp,,greene_county_fema__s_wtr_ln,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L315,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Water Bodies/Nolichucky.shp,,,,,,,,,,,,,,,Same name as a loaded source (Hydrology.gdb#Nolichucky); assumed copy.
+L316,stage,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Water Bodies/Richland_Creek.shp,,water_bodies__richland_creek,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L317,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Water Bodies/TOG_Streams.shp,,,,,,,,,,,,,,,Same name as a loaded source (Hydrology.gdb#TOG_Streams); assumed copy.
+L318,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Wetlands/TN_shapefile_wetlands/TN_Wetlands_Historic_Map_Info.shp,,,,,,,,,,,,,,,"Wetland project metadata, not features."
+L319,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Wetlands/TN_shapefile_wetlands/TN_Wetlands_Project_Metadata.shp,,,,,,,,,,,,,,,"Wetland project metadata, not features."
+L320,skip,shp,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Wetlands/TN_shapefile_wetlands/Tennessee.shp,,,,,,,,,,,,,,,State outline used for map insets.
+L321,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Collection_System 8-2023/Sewer_Gravity_Mains.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L322,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Collection_System 8-2023/Sewer_Manholes.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L323,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Collection_System 8-2023/Sewer_Pressurized_Mains.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L324,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Collection_System 8-2023/Sewer_Pumpstations.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L325,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Distribution_System 8-2023/Fire_Hydrants.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L326,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Distribution_System 8-2023/Water_Mains.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L327,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Distribution_System 8-2023/Water_Network_Structures.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L328,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Water Valves and Towers 11-2013/Valves.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L329,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/Water Valves and Towers 11-2013/Water_Towers.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L330,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/Pump_stations.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L331,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssCleanOut.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L332,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssGravityMain.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L333,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssLateralLine.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L334,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssManhole.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L335,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssPressurizedMain.shp,,,,,,,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L336,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/Sanitary Sewer Manholes.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssManhole.shp (assumed copy; verify by hash).
+L337,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/Sanitary Sewer Pumps.shp,,,,,,,,,,,,,,,Copy of the gwc-shape-3-25-25 files.
+L338,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/Sewer Gravity Mains.shp,,,,,,,,,,,,,,,Copy of the gwc-shape-3-25-25 files.
+L339,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/Sewer Pressurized Mains.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/ssPressurizedMain.shp (assumed copy; verify by hash).
+L340,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/Water Hydrants.shp,,,,,,,,,,,,,,,Copy of the gwc-shape-3-25-25 files.
+L341,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/Water Mains.shp,,,,,,,,,,,,,,,Copy of the gwc-shape-3-25-25 files.
+L342,stage,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/wPump.shp,,gwc_shape_3_25_25__wpump,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L343,skip,shp,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/gwc_3_25/gwc-shape-3-25-25/wStructure.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L344,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Fire Department Zones/GFD_Zones.shp,,,,,,,,,,,,,,,Same name as a loaded source (GFD.gdb#GFD_Zones); assumed copy.
+L345,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Fire Department Zones/GFD_Zonesbk.shp,,,,,,,,,,,,,,,Backup of GFD_Zones.
+L346,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/Fire_Hydrant_Master_2018.shp,,,,,,,,,,,,,,,Older hydrant files; GWC hydrants and GFD 2023 flow tests are used.
+L347,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/Fire_Hydrants.shp,,,,,,,,,,,,,,,Older hydrant files; GWC hydrants and GFD 2023 flow tests are used.
+L348,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/GFD_Zones.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Fire Department Zones/GFD_Zones.shp (assumed copy; verify by hash).
+L349,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/GFD_Zonesbk.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Fire Department Zones/GFD_Zonesbk.shp (assumed copy; verify by hash).
+L350,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/Hydrants_Rev_012615.shp,,,,,,,,,,,,,,,Older hydrant files; GWC hydrants and GFD 2023 flow tests are used.
+L351,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/New_Hydrants.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/Hydrants_Rev_012615.shp (assumed copy; verify by hash).
+L352,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Hydrants/Teague_Hydrants.shp,,,,,,,,,,,,,,,Older hydrant files; GWC hydrants and GFD 2023 flow tests are used.
+L353,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Engine_1_Outside_Fire_Policies.shp,,,,,,,,,,,,,,,2015 outside-fire-policy points; superseded.
+L354,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Engine_2_Outside_Fire_Policies.shp,,,,,,,,,,,,,,,2015 outside-fire-policy points; superseded.
+L355,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Engine_3_Outside_Fire_Policies.shp,,,,,,,,,,,,,,,2015 outside-fire-policy points; superseded.
+L356,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Engine_4_Outside_Fire_Policies.shp,,,,,,,,,,,,,,,2015 outside-fire-policy points; superseded.
+L357,stage,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Fire_Stations.shp,,station_data__fire_stations,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L358,stage,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/LadderServiceCompanies.shp,,station_data__ladderservicecompanies,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L359,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Station 1/Station_1.shp,,,,,,,,,,,,,,,Single-point station files; superseded by gfd_facilities.
+L360,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Station 2/Station_2.shp,,,,,,,,,,,,,,,Single-point station files; superseded by gfd_facilities.
+L361,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Station 3/Station_3.shp,,,,,,,,,,,,,,,Single-point station files; superseded by gfd_facilities.
+L362,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Station 4/Station_4.shp,,,,,,,,,,,,,,,Single-point station files; superseded by gfd_facilities.
+L363,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/Station P/Station_P.shp,,,,,,,,,,,,,,,Single-point station files; superseded by gfd_facilities.
+L364,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Alpha.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L365,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Bravo.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L366,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Charlie.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L367,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c2_Alpha.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L368,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c2_Bravo.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Charlie.shp (assumed copy; verify by hash).
+L369,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c2_Charlie.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L370,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c3_Alpha.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Charlie.shp (assumed copy; verify by hash).
+L371,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c3_Bravo.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L372,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c3_Bravo_Revised_012615.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L373,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c3_Charlie.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Alpha.shp (assumed copy; verify by hash).
+L374,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c4_Alpha.shp,,,,,,,,,,,,,,,Run-card point sets from 2015; superseded by GFD.gdb.
+L375,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c4_Bravo.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c4_Alpha.shp (assumed copy; verify by hash).
+L376,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c4_Bravo_Revised_012715.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c1_Bravo.shp (assumed copy; verify by hash).
+L377,skip,shp,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c4_Charlie.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/Station Data/c4_Alpha.shp (assumed copy; verify by hash).
+L378,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Fiber/Fiber_Cable (1).shp,,fiber__fiber_cable_1,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L379,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Fiber/Fiber_Cable.shp,,fiber__fiber_cable,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L380,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Fiber/TOG_Fiber.shp,,fiber__tog_fiber,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L381,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Hardin GLPS/glps_spans_hardin.shp,,hardin_glps__glps_spans_hardin,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L382,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Hardin GLPS/glps_station_hardin.shp,,hardin_glps__glps_station_hardin,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L383,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Hardin GLPS/glps_support_structure_hardin.shp,,hardin_glps__glps_support_structure_hardin,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L384,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Hardin GLPS/glps_transformer_hardin.shp,,hardin_glps__glps_transformer_hardin,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L385,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/GLPSsubstations.shp,,poles_and_lights__glpssubstations,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L386,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/G_Lights.shp,,poles_and_lights__g_lights,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L387,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/LEDindex.shp,,poles_and_lights__ledindex,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L388,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/Lights.shp,,poles_and_lights__lights,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L389,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/Lights_Clip.shp,,poles_and_lights__lights_clip,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L390,skip,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/Ligth Poles 2023/Point_generic.shp,,,,,,,,,,,,,,,CAD export points.
+L391,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/Ligth Poles 2023/c2.shp,,ligth_poles_2023__c2,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L392,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/Substation Fenced.shp,,poles_and_lights__substation_fenced,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L393,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/TB_Poles.shp,,poles_and_lights__tb_poles,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L394,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/greenvilleLP_lines.shp,,poles_and_lights__greenvillelp_lines,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L395,skip,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/pohelec.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L396,skip,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/pohelectric.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L397,skip,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/pohtelecom.shp,,,,,,,,,,,,,,,Empty shapefile (no features).
+L398,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/poles-tog.shp,,poles_and_lights__poles_tog,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L399,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/ppoles.shp,,poles_and_lights__ppoles,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L400,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/putils.shp,,poles_and_lights__putils,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L401,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/xohelec.shp,,poles_and_lights__xohelec,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L402,stage,shp,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/Poles and Lights/xohtelecom.shp,,poles_and_lights__xohtelecom,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L403,skip,shp,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/PoliceDept.shp,,,,,,,,,,,,,,,Same name as a loaded source (GPD.gdb#PoliceDept); assumed copy.
+L404,stage,shp,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/Train_Area.shp,,x7_police_department__train_area,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L405,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/AJ_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L406,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Academy_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L407,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/AllAboutKidsCC_Buffer.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Academy_Buffer.shp (assumed copy; verify by hash).
+L408,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Clem_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L409,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/CoxLibrary_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L410,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Doak_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L411,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/EagleHeights_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L412,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Eastview_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L413,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/GCLibrary_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L414,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/GHS_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L415,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/GreeneTechCenter_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L416,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/HHCC_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L417,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/HardinPark_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L418,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Highland_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L419,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/HolstonHome_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L420,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/LearningTree_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L421,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/NoahsArk_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L422,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Parcels_CAMA.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L423,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/SmallMiracles_Buffer.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/CoxLibrary_Buffer.shp (assumed copy; verify by hash).
+L424,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/TOCS_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L425,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/TV_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L426,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/TakomaAdventistAcademy_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L427,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/TusculumPark_Buffer.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/Eastview_Buffer.shp (assumed copy; verify by hash).
+L428,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/VeteransPark_Buffer.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/CoxLibrary_Buffer.shp (assumed copy; verify by hash).
+L429,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/1000' School Buffers/WoodenShoe_Buffer.shp,,,,,,,,,,,,,,,Derived 1000-ft buffers; regenerate in SQL from school points when needed.
+L430,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/City Schools.shp,,schools_2016_data__city_schools,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L431,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/County Schools.shp,,schools_2016_data__county_schools,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L432,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/Doak_Property.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Parks & Recreation/Volleyball/Disturbed_Area.shp (assumed copy; verify by hash).
+L433,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/GAA_Property.shp,,schools_2016_data__gaa_property,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L434,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/GCC_Students.shp,,,,,,,,,,,,,,,Sensitive: student home locations. Do not load.
+L435,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/GCC_points.SHP,,schools_2016_data__gcc_points,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L436,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/GHS_Parking.shp,,schools_2016_data__ghs_parking,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L437,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/High Schools.shp,,schools_2016_data__high_schools,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L438,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/Highland_Property.shp,,schools_2016_data__highland_property,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L439,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/Other schools.shp,,schools_2016_data__other_schools,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L440,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/SchoolZones.shp,,schools_2016_data__schoolzones,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L441,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/TNGREEIN.SHP,,schools_2016_data__tngreein,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L442,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/TNGREEST_Clip.shp,,schools_2016_data__tngreest_clip,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L443,stage,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/TOCS_Property.shp,,schools_2016_data__tocs_property,,,,,read from .prj at load time,auto,,,,,,,2016 school-project data.
+L444,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/commondata/admin/City_Limits_TOG.shp,,,,,,,,,,,,,,,Copies of boundary/parcel/school layers kept for the schools project.
+L445,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/commondata/admin/County.shp,,,,,,,,,,,,,,,Copies of boundary/parcel/school layers kept for the schools project.
+L446,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/commondata/parcels/Greeneville_Parcels.shp,,,,,,,,,,,,,,,Copies of boundary/parcel/school layers kept for the schools project.
+L447,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/commondata/schools/City Schools.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/City Schools.shp (assumed copy; verify by hash).
+L448,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/commondata/schools/High Schools.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/High Schools.shp (assumed copy; verify by hash).
+L449,skip,shp,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/commondata/schools/SchoolZones.shp,,,,,,,,,,,,,,,Byte-size match with (1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/SchoolZones.shp (assumed copy; verify by hash).
+L450,skip,shp,(2) GREENE COUNTY/2016 LiDAR Elevation/GreeneCo_2016_DEM_by_Tiles/Elevation Tile Index Greene.shp,,,,,,,,,,,,,,,LiDAR tile index (raster catalog).
+L451,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/Addresses.shp,,x2026_06_29_greene__addresses,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L452,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/Admin.shp,,x2026_06_29_greene__admin,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L453,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/City.shp,,x2026_06_29_greene__city,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L454,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/HydroP.shp,,x2026_06_29_greene__hydrop,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L455,skip,shp,(2) GREENE COUNTY/2026-06-29_greene/Index.shp,,,,,,,,,,,,,,,Map sheet index.
+L456,skip,shp,(2) GREENE COUNTY/2026-06-29_greene/Index100.shp,,,,,,,,,,,,,,,Map sheet index.
+L457,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/Other.shp,,x2026_06_29_greene__other,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L458,skip,shp,(2) GREENE COUNTY/2026-06-29_greene/Parcels.shp,,,,,,,,,,,,,,,Same parcels without CAMA attributes; parcels_cama_a is loaded.
+L459,skip,shp,(2) GREENE COUNTY/2026-06-29_greene/PointSymbols.shp,,,,,,,,,,,,,,,"CAD symbols, not data."
+L460,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/Streets.shp,,x2026_06_29_greene__streets,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L461,skip,shp,(2) GREENE COUNTY/2026-06-29_greene/Text_General.shp,,,,,,,,,,,,,,,"CAD annotation text, not data."
+L462,skip,shp,(2) GREENE COUNTY/2026-06-29_greene/Text_Parcel.shp,,,,,,,,,,,,,,,"CAD annotation text, not data."
+L463,stage,shp,(2) GREENE COUNTY/2026-06-29_greene/Trees.shp,,x2026_06_29_greene__trees,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L464,stage,shp,(2) GREENE COUNTY/Natural Features/Nolichuckey/Nolichuckey1.shp,,nolichuckey__nolichuckey1,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L465,skip,shp,(2) GREENE COUNTY/greene_8_25/Admin.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L466,skip,shp,(2) GREENE COUNTY/greene_8_25/City.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L467,skip,shp,(2) GREENE COUNTY/greene_8_25/County.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L468,skip,shp,(2) GREENE COUNTY/greene_8_25/HydroP.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L469,skip,shp,(2) GREENE COUNTY/greene_8_25/Index.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L470,skip,shp,(2) GREENE COUNTY/greene_8_25/Index100.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L471,skip,shp,(2) GREENE COUNTY/greene_8_25/Other.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L472,skip,shp,(2) GREENE COUNTY/greene_8_25/Parcels.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L473,skip,shp,(2) GREENE COUNTY/greene_8_25/Parcels_CAMA_A.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L474,skip,shp,(2) GREENE COUNTY/greene_8_25/PointSymbols.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L475,skip,shp,(2) GREENE COUNTY/greene_8_25/Streets.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L476,skip,shp,(2) GREENE COUNTY/greene_8_25/Text_General.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L477,skip,shp,(2) GREENE COUNTY/greene_8_25/Text_Parcel.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L478,skip,shp,(2) GREENE COUNTY/greene_8_25/Trees.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L479,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Admin.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L480,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/City.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L481,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/County.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L482,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/HydroP.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L483,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Index.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L484,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Index100.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L485,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Other.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L486,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Parcels.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L487,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Parcels_CAMA_A.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L488,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/PointSymbols.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L489,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Streets.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L490,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Text_General.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L491,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Text_Parcel.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L492,skip,shp,(2) GREENE COUNTY/greene_county_1_29_25/Trees.shp,,,,,,,,,,,,,,,Superseded county export (older than June 2026).
+L493,stage,shp,(7) FOREST SERVICE/Administrative Boundaries/Cherokee_National_Forest.shp,,administrative_boundaries__cherokee_national_forest,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L494,stage,shp,non_recreational_area_traverse.shp,,__non_recreational_area_traverse,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L495,stage,shp,non_recreational_area_v2.shp,,__non_recreational_area_v2,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L496,stage,shp,non_recreational_area_xy_coord.shp,,__non_recreational_area_xy_coord,,,,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L497,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Contours/Greene Contour.gdb,Greene_Countywide_Contours_2ft,,,,MultiLineString,6576,,,,,,,,,Very large elevation layer; load separately if needed.
+L498,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Contours/Greene Contour.gdb,Greeneville_2ft_Contour_Clip,,,,MultiLineString,6576,,,,,,,,,Very large elevation layer; load separately if needed.
+L499,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Contours/Greene Contour.gdb,Greeneville_Area_2ft_Contour_Clip,,,,MultiLineString,6576,,,,,,,,,Very large elevation layer; load separately if needed.
+L500,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,HistoricZoning,,,,MultiPolygon,2274,,,,,,,,,Same name as a loaded source (HistoricZoning.shp); assumed copy.
+L501,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,HistoricZoningParcels,land_use_mapping__historiczoningparcels,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L502,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,MSPAB,land_use_mapping__mspab,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L503,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,NRHDB,land_use_mapping__nrhdb,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L504,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Trees,land_use_mapping__trees,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L505,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Mosheim_UGB,,,,MultiLineString,2274,,,,,,,,,Same name as a loaded source (Mosheim_UGB.shp); assumed copy.
+L506,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Tusculum_UGB,,,,MultiLineString,2274,,,,,,,,,Same name as a loaded source (Tusculum_UGB.shp); assumed copy.
+L507,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,RR_Greene,,,,MultiLineString,2274,,,,,,,,,Same name as a loaded source (RR_Greene.shp); assumed copy.
+L508,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,RR_ROW_Greene,,,,MultiPolygon,2274,,,,,,,,,Same name as a loaded source (RR_ROW_Greene.shp); assumed copy.
+L509,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,CellTowers_Greene,land_use_mapping__celltowers_greene,,,Point,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L510,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Zoning_Districts_Center,,,,,,,,,,,,,,Non-spatial table.
+L511,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Zoning_Districts_Center_XYTableToPoint,,,,Point,2274,,,,,,,,,Derived label points.
+L512,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,POI_2020_Greene,,,,Point,3857,,,,,,,,,Licensed third-party (SafeGraph) data; check the license before loading.
+L513,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Parcels_and_Zoning_Districts,,,,MultiPolygon,2274,,,,,,,,,Parcel/zoning overlay output.
+L514,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Greeneville_Centerlines,land_use_mapping__greeneville_centerlines,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L515,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Greene_County_Boundary,land_use_mapping__greene_county_boundary,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L516,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Tennessee_Boundary,,,,MultiPolygon,2274,,,,,,,,,State outline used for map insets.
+L517,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Trans_AirportRunway,land_use_mapping__trans_airportrunway,,,MultiPolygon,4269,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L518,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Populated_Places_Greene_County,land_use_mapping__populated_places_greene_county,,,Point,4326,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L519,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,GreeneCo_LandUse_08_2023,land_use_mapping__greeneco_landuse_08_2023,,,MultiPolygon,3857,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L520,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,SafeGraph_Places_Points_Greene_County,,,,Point,3857,,,,,,,,,Licensed third-party (SafeGraph) data; check the license before loading.
+L521,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Addresses_911,,,,Point,2274,,,,,,,,,Older 911 address copy; greeneville_911_address_points (Oct 2026) is loaded.
+L522,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,FIre_Hydrants_2023_Project,,,,Point,2274,,,,,,,,,Copy of the GFD 2023 hydrant flow tests.
+L523,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Baileyton_UGB,land_use_mapping__baileyton_ugb,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L524,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,parcels_9_24_mainstzon,,,,,,,,,,,,,,Non-spatial table.
+L525,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Rec_Facilities,land_use_mapping__rec_facilities,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L526,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,fema_tog_coord,,,,,,,,,,,,,,Non-spatial table.
+L527,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,fema_tog_coord_GeocodeAddres,,,,Point,4326,,,,,,,,,Geocoding output.
+L528,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,recreation_area_Statistics,,,,,,,,,,,,,,Non-spatial table.
+L529,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,HistoricZoning_Intersect,,,,MultiPolygon,2274,,,,,,,,,Geoprocessing output.
+L530,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,MSPAB_PairwiseErase,,,,MultiPolygon,2274,,,,,,,,,Geoprocessing output.
+L531,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Water_Mains_Project,,,,MultiLineString,6576,,,,,,,,,Projected copy of GWC water mains.
+L532,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Parcels_CAMA_A_Buffer,,,,MultiPolygon,2274,,,,,,,,,Geoprocessing output.
+L533,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Facilitieszz7q0o,,,,Point,4326,,,,,,,,,Network Analyst output.
+L534,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,SAPolygons14ydpms,,,,MultiPolygon,4326,,,,,,,,,Network Analyst output.
+L535,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,SALines17tivv0,,,,MultiLineString,4326,,,,,,,,,Network Analyst output.
+L536,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,Barriers1ebdui0,,,,Point,4326,,,,,,,,,Network Analyst output.
+L537,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,PolylineBarriers1k8y1vw,,,,MultiLineString,4326,,,,,,,,,Network Analyst output.
+L538,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,PolygonBarriers1n041y4,,,,MultiPolygon,4326,,,,,,,,,Network Analyst output.
+L539,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,SAPolygons14ydpms_Project,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L540,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,parcels_2026_06_20,,,,MultiPolygon,2274,,,,,,,,,Copy of the June 2026 county parcels.
+L541,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,other_2026_06_20,,,,MultiLineString,2274,,,,,,,,,Copy of the June 2026 county linework.
+L542,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,rob_15mi_coverage_greene,,,,MultiPolygon,6576,,,,,,,,,Analysis output.
+L543,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,ProposedAirportOverlayZone,land_use_mapping__proposedairportoverlayzone,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L544,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,runway_end_points,,,,,,,,,,,,,,Non-spatial table.
+L545,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,airport_runway_end_points,land_use_mapping__airport_runway_end_points,,,Point,4269,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L546,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,airport_runway_end_points_tn_state_plane,land_use_mapping__airport_runway_end_points_tn_state_pl,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L547,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,raca_corners,land_use_mapping__raca_corners,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L548,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,aod_raca,,,,MultiPolygon,2274,,,,,,,,,Same name as a loaded source (aod_raca.shp); assumed copy.
+L549,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Land Use & Mapping.gdb,raca_parcels_2026_06_20,,,,,,,,,,,,,,Non-spatial table.
+L550,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/TN 911 Address DB/TN2274.gdb,Centerlines,,,,MultiLineString,2274,,,,,,,,,Statewide 911 centerlines.
+L551,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/TN 911 Address DB/TN2274.gdb,Addresses,,,,Point,2274,,,,,,,,,Statewide 911 addresses.
+L552,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/TN 911 Address DB/TN2274.gdb,greene_911_address_points,tn2274__greene_911_address_points,,,Point,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L553,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,Area_of_Interest,,,,MultiPolygon,2274,,,,,,,,,Scratch geodatabase.
+L554,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,greene_parcels_clip,,,,MultiPolygon,2274,,,,,,,,,Scratch geodatabase.
+L555,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,building_footprints_2016,,,,MultiPolygon,2274,,,,,,,,,Scratch geodatabase.
+L556,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,Parcel_Select,,,,MultiPolygon,2274,,,,,,,,,Scratch geodatabase.
+L557,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,scale_line,,,,MultiLineString,6576,,,,,,,,,Scratch geodatabase.
+L558,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,hal_henard_landswap,,,,MultiLineString,6576,,,,,,,,,Scratch geodatabase.
+L559,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,school_parcel_a,,,,MultiPolygon,6576,,,,,,,,,Scratch geodatabase.
+L560,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,hal_henard_point,,,,Point,6576,,,,,,,,,Scratch geodatabase.
+L561,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,school_parcel_b,,,,MultiPolygon,6576,,,,,,,,,Scratch geodatabase.
+L562,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,hal_henard_landswap2,,,,MultiLineString,6576,,,,,,,,,Scratch geodatabase.
+L563,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,sports_parcel_a,,,,MultiPolygon,6576,,,,,,,,,Scratch geodatabase.
+L564,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,roby_nearby_locations,,,,,,,,,,,,,,Non-spatial table.
+L565,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Temporary/Temp.gdb,roby_nearby,,,,Point,4326,,,,,,,,,Analysis output.
+L566,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Wards/Wards.gdb,Points_2,wards__points_2,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L567,stage,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Wards/Wards.gdb,Selected_Addresses,wards__selected_addresses,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L568,skip,gdb,(1) TOWN OF GREENEVILLE/(1) MAPPING & LAND USE/Wards/scratch.gdb,Greeneville911Addresses_AddSpatialJoin,,,,Point,2274,,,,,,,,,Scratch geodatabase.
+L569,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,North_American_Highways,,,,MultiLineString,3857,,,,,,,,,Continental roads; out of scope.
+L570,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Recycling_Centers,public_works__recycling_centers,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L571,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Pump_Stations,,,,Point,2274,,,,,,,,,Same name as a loaded source (Pump_stations.shp); assumed copy.
+L572,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Sanitary_Lines,public_works__sanitary_lines,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L573,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,State_Routes,public_works__state_routes,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L574,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,US_Routes,public_works__us_routes,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L575,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,RR_ROW_Greene,,,,MultiPolygon,2274,,,,,,,,,Same name as a loaded source (RR_ROW_Greene.shp); assumed copy.
+L576,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,I_81,public_works__i_81,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L577,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Polyline,,,,MultiLineString,,,,,,,,,,CAD export.
+L578,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Polygon,,,,MultiPolygon,,,,,,,,,,CAD export.
+L579,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Storm_Drain,public_works__storm_drain,,,MultiLineString,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L580,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Greene_County_Traffic,public_works__greene_county_traffic,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L581,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Greene_Co_Route_features,public_works__greene_co_route_features,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L582,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Greene_County_Roadway_Description_Geometrics,public_works__greene_county_roadway_description_geometr,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L583,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Greene_County_Road_Segment,public_works__greene_county_road_segment,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L584,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Roads_Function_Class,public_works__roads_function_class,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L585,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Roads_TN,,,,MultiLineString,4269,,,,,,,,,Statewide roads; out of scope.
+L586,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,Greeneville_RoadList,,,,,,,,,,,,,,Non-spatial table.
+L587,skip,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,greeneville_rds_maintained_mileage,,,,,,,,,,,,,,Non-spatial table.
+L588,stage,gdb,(1) TOWN OF GREENEVILLE/(2) PUBLIC WORKS/Public Works.gdb,greene_centerlines_911,public_works__greene_centerlines_911,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L589,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,Richland_Creek,hydrology__richland_creek,,,MultiPolygon,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L590,skip,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,s_bfe,,,,MultiLineString,6576,,,,,,,,,Same name as a loaded source (S_BFE.shp); assumed copy.
+L591,skip,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,s_firm_pan,,,,MultiPolygon,6576,,,,,,,,,Same name as a loaded source (S_FIRM_PAN.shp); assumed copy.
+L592,skip,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,s_fld_haz_ar,,,,MultiPolygon,6576,,,,,,,,,Same name as a loaded source (S_FLD_HAZ_AR.shp); assumed copy.
+L593,skip,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,s_fld_haz_ln,,,,MultiLineString,6576,,,,,,,,,Same name as a loaded source (S_FLD_HAZ_LN.shp); assumed copy.
+L594,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,s_wtr_ar,hydrology__s_wtr_ar,,,MultiPolygon,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L595,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,s_wtr_ln,hydrology__s_wtr_ln,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L596,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,USA_Detailed_Streams,hydrology__usa_detailed_streams,,,MultiLineString,4326,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L597,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,Nolichuckey_Flowline,hydrology__nolichuckey_flowline,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L598,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,Nolichuckey_Area,hydrology__nolichuckey_area,,,MultiPolygon,4269,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L599,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,Nolichuckey_Body,hydrology__nolichuckey_body,,,MultiPolygon,4269,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L600,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,Nolichuckey_Segment,hydrology__nolichuckey_segment,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L601,stage,gdb,(1) TOWN OF GREENEVILLE/(3) HYRDOLOGY/Hydrology.gdb,RIVERLINE,hydrology__riverline,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L602,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Pump_stations,,,,MultiPolygon,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L603,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,ssCleanOut,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L604,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,ssLateralLine,,,,MultiLineString,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L605,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,WaterValves,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L606,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,WaterValves__ATTACH,,,,,,,,,,,,,,Non-spatial table.
+L607,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,wLateralLine_Merge,,,,MultiLineString,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L608,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,wLateralLine_Merge__ATTACH,,,,,,,,,,,,,,Non-spatial table.
+L609,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,wPump,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L610,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,wPump__ATTACH,,,,,,,,,,,,,,Non-spatial table.
+L611,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,wStructure,,,,MultiPolygon,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L612,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Water_Network_Structures,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L613,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Sanitary_Sewer_Manholes,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L614,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Sanitary_Sewer_Pumps,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L615,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Sewer_Gravity_Mains,,,,MultiLineString,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L616,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Sewer_Pressurized_Mains,,,,MultiLineString,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L617,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Water_Hydrants,,,,Point,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L618,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/GWC.gdb,Water_Mains,,,,MultiLineString,2274,,,,,,,,,Newer (Dec 2025) but most layers carry only geometry; the 3-25-25 shapefiles keep the attributes. Review before switching.
+L619,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Valves,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L620,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Water_Towers,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L621,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Sewer_Pressurized_Mains,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L622,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Sewer_Gravity_Mains,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L623,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Water_Mains,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L624,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Sewer_Manholes,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L625,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Water_Network_Structures,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L626,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Fire_Hydrants_GWC,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L627,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Proposed_Water_Line,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L628,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Proposed_Sewer_Line,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L629,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Old GWC Data/GWC_2023.gdb,Polygon,,,,MultiPolygon,3857,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L630,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Sewer/Sewer.gdb,ssPressurizedMain,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L631,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,wStructure,,,,MultiPolygon,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L632,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,wPump,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L633,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,wPump__ATTACH,,,,,,,,,,,,,,Non-spatial table.
+L634,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,wMain,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L635,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,wLateralLine_Merge,,,,MultiLineString,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L636,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,wLateralLine_Merge__ATTACH,,,,,,,,,,,,,,Non-spatial table.
+L637,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,WaterValves,,,,Point,2274,,,,,,,,,Superseded by the 3-25-25 GWC export.
+L638,skip,gdb,(1) TOWN OF GREENEVILLE/(4) WATER COMMISSION/Water Sewer 9-13-24/Water/Water.gdb,WaterValves__ATTACH,,,,,,,,,,,,,,Non-spatial table.
+L639,stage,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,fire_hydrants_2018,gfd__fire_hydrants_2018,,,Point,4326,source definition,transform,,,,,,,Not yet reviewed for production; kept in staging.
+L640,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolygonBarriersjqzhok0,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L641,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Facilities8ofnow0,,,,Point,6576,,,,,,,,,Network Analyst output.
+L642,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SALinescnamdg0,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L643,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Barriersf9fps40,,,,Point,6576,,,,,,,,,Network Analyst output.
+L644,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolylineBarriershvk7co0,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L645,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SAPolygonsbvh9oo0,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L646,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolygonBarriersjqzhok,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L647,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolylineBarriershvk7co,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L648,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SAPolygonsbvh9oo,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L649,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Facilities8ofnow,,,,Point,6576,,,,,,,,,Network Analyst output.
+L650,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SALinescnamdg,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L651,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Barriersf9fps4,,,,Point,6576,,,,,,,,,Network Analyst output.
+L652,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Facilitiesfyffl8,,,,Point,6576,,,,,,,,,Network Analyst output.
+L653,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolygonBarrierstvrp60,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L654,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolylineBarriersrjqv14,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L655,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Barrierso7kas4,,,,Point,6576,,,,,,,,,Network Analyst output.
+L656,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SALineskw9qx8,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L657,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SAPolygonsjtnosk,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L658,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolylineBarriersrjqv140,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L659,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SALineskw9qx80,,,,MultiLineString,6576,,,,,,,,,Network Analyst output.
+L660,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Facilitiesfyffl80,,,,Point,6576,,,,,,,,,Network Analyst output.
+L661,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolygonBarrierstvrp600,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L662,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,SAPolygonsjtnosk0,,,,MultiPolygon,6576,,,,,,,,,Network Analyst output.
+L663,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Barrierso7kas40,,,,Point,6576,,,,,,,,,Network Analyst output.
+L664,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Facilities15thuo0,,,,Point,4326,,,,,,,,,Network Analyst output.
+L665,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,DemandPoints1adth0g,,,,Point,4326,,,,,,,,,Network Analyst output.
+L666,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,LALines1d2i08o,,,,MultiLineString,4326,,,,,,,,,Network Analyst output.
+L667,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Barriers1fvzdjc,,,,Point,4326,,,,,,,,,Network Analyst output.
+L668,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolylineBarriers1io12hs,,,,MultiLineString,4326,,,,,,,,,Network Analyst output.
+L669,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolygonBarriers1kogx20,,,,MultiPolygon,4326,,,,,,,,,Network Analyst output.
+L670,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Facilities4k8phs,,,,Point,4326,,,,,,,,,Network Analyst output.
+L671,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,DemandPoints8rbz88,,,,Point,4326,,,,,,,,,Network Analyst output.
+L672,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,LALinesbitjq4,,,,MultiLineString,4326,,,,,,,,,Network Analyst output.
+L673,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,Barriersehdky4,,,,Point,4326,,,,,,,,,Network Analyst output.
+L674,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolylineBarriersheq7o4,,,,MultiLineString,4326,,,,,,,,,Network Analyst output.
+L675,skip,gdb,(1) TOWN OF GREENEVILLE/(5) FIRE DEPARTMENT/GFD.gdb,PolygonBarriersjfxuuk,,,,MultiPolygon,4326,,,,,,,,,Network Analyst output.
+L676,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,G_Lights,,,,Point,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L677,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,GLPSsubstations,,,,Point,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L678,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,greenvilleLP_lines,,,,MultiLineString,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L679,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,LEDindex,,,,MultiPolygon,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L680,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,Lights,,,,Point,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L681,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,Lights_Clip,,,,Point,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L682,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,pohelec,,,,MultiPolygon,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L683,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,pohelectric,,,,MultiLineString,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L684,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,pohtelecom,,,,MultiLineString,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L685,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,poles_tog,,,,Point,3857,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L686,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,ppoles,,,,Point,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L687,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,putils,,,,MultiLineString,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L688,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,Substation_Fenced,,,,MultiPolygon,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L689,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,TB_Poles,,,,Point,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L690,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,xohelec,,,,MultiLineString,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L691,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,xohtelecom,,,,MultiLineString,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L692,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,Fiber_Cable,,,,MultiLineString,2274,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L693,skip,gdb,(1) TOWN OF GREENEVILLE/(6) ENERGY AUTHORITY/GEA.gdb,TOG_Fiber,,,,MultiLineString,,,,,,,,,,Copy of the Energy Authority shapefiles in the same folder.
+L694,skip,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,GPD_Dispatch_Zones,,,,MultiPolygon,2274,,,,,,,,,Same name as a loaded source (GPD_Dispatch_Zones.shp); assumed copy.
+L695,stage,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,Road_Boundaries,gpd__road_boundaries,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L696,stage,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,LawEnforcementSectors,gpd__lawenforcementsectors,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L697,stage,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,LawEnforcementSectors_Original,gpd__lawenforcementsectors_original,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L698,skip,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,PoliceDept_Locations,,,,,,,,,,,,,,Non-spatial table.
+L699,stage,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/GPD.gdb,PoliceDepartment_Locations,gpd__policedepartment_locations,,,Point,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L700,skip,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/scratch.gdb,RoadBoundaries_AddSpatialJoin,,,,MultiLineString,2274,,,,,,,,,Scratch geodatabase.
+L701,skip,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/scratch.gdb,RoadBoundaries_AddSpatialJoin_1,,,,MultiLineString,2274,,,,,,,,,Scratch geodatabase.
+L702,skip,gdb,(1) TOWN OF GREENEVILLE/(7) POLICE DEPARTMENT/scratch.gdb,RoadBoundaries_AddSpatialJoin_2,,,,MultiLineString,2274,,,,,,,,,Scratch geodatabase.
+L703,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Students_Geocoded,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L704,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Students_Geocoded1,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L705,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Sheet1_XYTableToPoint,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L706,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Sheet1_XYTableToPoint1,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L707,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Sheet1_XYTableToPoint3,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L708,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Sheet1_XYTableToPoint2,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L709,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools 2016 Data/School Demographics.gdb,Sheet2_XYTableToPoint,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L710,stage,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,Doak_Property,schools__doak_property,,,MultiPolygon,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L711,stage,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,GAA_Property,schools__gaa_property,,,MultiPolygon,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L712,stage,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,GCC_points,schools__gcc_points,,,Point,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L713,stage,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,GHS_Parking,schools__ghs_parking,,,MultiPolygon,,read from .prj at load time,auto,,,,,,,Not yet reviewed for production; kept in staging.
+L714,stage,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,High_Schools,schools__high_schools,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L715,stage,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/Schools.gdb,SchoolZones,schools__schoolzones,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L716,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/p12/school_demographics.gdb,Sheet2_XYTableToPoint,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L717,skip,gdb,(1) TOWN OF GREENEVILLE/(8) CITY SCHOOLS/p20/school_demographics.gdb,Sheet2_XYTableToPoint,,,,Point,4326,,,,,,,,,Student demographic data; contents not reviewed. Do not load without approval.
+L718,skip,gdb,(1) TOWN OF GREENEVILLE/facilities.gdb,roby_center,,,,Point,6576,,,,,,,,,Analysis output.
+L719,skip,gdb,(1) TOWN OF GREENEVILLE/facilities.gdb,roby_15mi_road_coverage,,,,MultiPolygon,6576,,,,,,,,,Analysis output.
+L720,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Admin,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L721,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,City,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L722,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,County,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L723,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,HydroP,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L724,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Index100,,,,MultiPolygon,2274,,,,,,,,,Map sheet index.
+L725,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Index,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L726,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Other,,,,MultiLineString,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L727,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Parcels,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L728,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Parcels_CAMA_A,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L729,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,PointSymbols,,,,Point,2274,,,,,,,,,"CAD symbols, not data."
+L730,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Streets,,,,MultiLineString,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L731,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Text_General,,,,MultiPolygon,2274,,,,,,,,,"CAD annotation text, not data."
+L732,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Text_Parcel,,,,MultiPolygon,2274,,,,,,,,,"CAD annotation text, not data."
+L733,skip,gdb,(2) GREENE COUNTY/Greene_County.gdb,Trees,,,,MultiPolygon,2274,,,,,,,,,Older county export (2024); the June 2026 export is used.
+L734,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Plans,,,,,,,,,,,,,,Non-spatial table.
+L735,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,CCD_Points_059,,,,Point,6576,,,,,,,,,2024 redistricting working data; not reviewed.
+L736,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Census_Designated_Places_059,,,,MultiPolygon,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L737,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Cities_059,,,,MultiPolygon,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L738,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,County_059,,,,MultiPolygon,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L739,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,HydroL_059,,,,MultiLineString,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L740,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,HydroP_059,,,,MultiPolygon,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L741,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Polling_Place_Points_059,,,,Point,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L742,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Powerline_Incomplete_059,,,,MultiLineString,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L743,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Railroads_059,,,,MultiLineString,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L744,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Roads_059,,,,MultiLineString,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L745,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,County_Commission_Districts_059,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L746,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Voting_Precincts_059,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L747,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,CCD_Final_059,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L748,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,VTD_Final_059,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L749,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Blocks_059,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L750,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,D_5,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L751,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,B_5,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L752,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,D_6,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L753,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,B_8,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L754,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,D_8,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L755,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Wards_Final_059,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L756,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Wards_Division,,,,MultiLineString,4269,,,,,,,,,2024 redistricting working data; not reviewed.
+L757,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Greeneville_Voting_Wards_Planning,,,,MultiPolygon,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L758,skip,gdb,(2) GREENE COUNTY/Greeneville Redistricting Data Jan2024/Greene.gdb,Polling_Locations_Greeneville,,,,Point,2274,,,,,,,,,2024 redistricting working data; not reviewed.
+L759,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Admin,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L760,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,City,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L761,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,County,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L762,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,HydroP,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L763,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Index100,,,,MultiPolygon,2274,,,,,,,,,Map sheet index.
+L764,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Index,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L765,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Other,,,,MultiLineString,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L766,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Parcels,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L767,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Parcels_CAMA_A,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L768,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,PointSymbols,,,,Point,2274,,,,,,,,,"CAD symbols, not data."
+L769,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Streets,,,,MultiLineString,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L770,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Text_General,,,,MultiPolygon,2274,,,,,,,,,"CAD annotation text, not data."
+L771,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Text_Parcel,,,,MultiPolygon,2274,,,,,,,,,"CAD annotation text, not data."
+L772,skip,gdb,(2) GREENE COUNTY/greenecounty_1_29_25.gdb,Trees,,,,MultiPolygon,2274,,,,,,,,,Older county export (Jan 2025); the June 2026 export is used.
+L773,stage,gdb,hardin_park.gdb,greene_parcels_1_30_25_selection,hardin_park__greene_parcels_1_30_25_selection,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L774,stage,gdb,hardin_park.gdb,hardin_2ft_cont,hardin_park__hardin_2ft_cont,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L775,stage,gdb,hardin_park.gdb,hardin_traverse_deed_542,hardin_park__hardin_traverse_deed_542,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L776,stage,gdb,hardin_park.gdb,hardin_traverse_deed542,hardin_park__hardin_traverse_deed542,,,MultiLineString,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L777,stage,gdb,hardin_park.gdb,hardin_traverse_deed542_points,hardin_park__hardin_traverse_deed542_points,,,Point,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L778,stage,gdb,hardin_park.gdb,non_recreational_area,hardin_park__non_recreational_area,,,MultiPolygon,2274,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L779,stage,gdb,hardin_park.gdb,db300_pg217,hardin_park__db300_pg217,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L780,stage,gdb,hardin_park.gdb,db368_pg279,hardin_park__db368_pg279,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L781,stage,gdb,hardin_park.gdb,db394_pg746,hardin_park__db394_pg746,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L782,stage,gdb,hardin_park.gdb,db320_pg542,hardin_park__db320_pg542,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L783,stage,gdb,hardin_park.gdb,non_recreational_area_xy_coord,hardin_park__non_recreational_area_xy_coord,,,Point,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L784,stage,gdb,hardin_park.gdb,non_recreational_area_traverse,hardin_park__non_recreational_area_traverse,,,MultiLineString,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
+L785,stage,gdb,hardin_park.gdb,non_recreational_area_v2,hardin_park__non_recreational_area_v2,,,MultiPolygon,6576,source definition,relabel,,,,,,,Not yet reviewed for production; kept in staging.
