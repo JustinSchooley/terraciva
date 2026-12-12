@@ -34,17 +34,22 @@ so it works at the site root or in a sub-folder.
 
 ## Folder guide
 
-| Path                    | What it is                                                           |
-| ----------------------- | -------------------------------------------------------------------- |
-| `src/main.ts`           | Starts the app                                                       |
-| `src/App.svelte`        | Page layout                                                          |
-| `src/app.css`           | CSS reset and all design tokens (colors, spacing, type) as variables |
-| `src/lib/config.ts`     | Settings: data folder, home view, disclaimer wording                 |
-| `src/lib/types.ts`      | The shape of every data file (the data contract)                     |
-| `src/lib/data.ts`       | Loads the JSON files                                                 |
-| `src/lib/map.ts`        | Creates the OpenLayers map                                           |
-| `public/data/sample/`   | Clearly fake sample data (`SAMPLE-0001`)                             |
-| `docs/data-contract.md` | Plain-language description of the data files                         |
+| Path                          | What it is                                                           |
+| ----------------------------- | -------------------------------------------------------------------- |
+| `src/main.ts`                 | Starts the app and loads the self-hosted font                        |
+| `src/App.svelte`              | Page layout and data loading                                         |
+| `src/app.css`                 | CSS reset and all design tokens (colors, spacing, type) as variables |
+| `src/components/`             | The screen pieces: header, panel and tabs, map, map tools, footer    |
+| `src/lib/config.ts`           | Settings: data folder, home view, town extent, default basemap       |
+| `src/lib/types.ts`            | The shape of every data file (the data contract)                     |
+| `src/lib/data.ts`             | Loads the JSON files                                                 |
+| `src/lib/app-state.svelte.ts` | Shared state the components read (active basemap, panel tab, ...)    |
+| `src/lib/basemaps.ts`         | The one place that turns a basemap entry into a map layer            |
+| `src/lib/map.ts`              | The map controller: what each map button does                        |
+| `src/lib/icons.ts`            | Icon shapes (Lucide, ISC license); add new ones here                 |
+| `src/assets/`                 | Town logo                                                            |
+| `public/data/sample/`         | Clearly fake sample data (`SAMPLE-0001`)                             |
+| `docs/data-contract.md`       | Plain-language description of the data files                         |
 
 ## Data
 
@@ -75,6 +80,17 @@ The layer panel that reads this file is built in milestone 3, so this works end 
 
 ## Basemap note
 
-Milestone 1 uses the public OpenStreetMap tile server only to prove the map works. Its usage policy
-does not allow heavy production traffic, so the real basemap (self-hosted PMTiles or a tile
-provider) must be chosen before launch.
+The Streets and Plain basemaps still use the public OpenStreetMap tile server, for development
+only. Its usage policy does not allow heavy production traffic, so the real basemap (a self-hosted
+PMTiles file) must be in place before launch. Which basemap each button shows is set in
+`layers.json`, and `src/lib/basemaps.ts` is the only code that draws them, so the swap is small.
+Plain is the same tiles shown in grays until then. Aerial uses the state imagery service; its
+usage terms are still to be confirmed with the state before launch.
+
+The credit line in the footer is built from `layers.json` (the basemap on screen plus each visible
+layer), so keep `attribution` filled in for every entry.
+
+## Fonts and icons
+
+Public Sans is bundled with the app (`@fontsource-variable/public-sans`), so the site makes no
+requests to font servers. Icons are inline SVG from `src/lib/icons.ts`; no icon package is needed.
