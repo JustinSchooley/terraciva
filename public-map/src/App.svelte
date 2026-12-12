@@ -49,7 +49,7 @@
   .header {
     padding: var(--space-3) var(--space-4);
     color: #ffffff;
-    background: var(--color-green);
+    background: var(--color-primary);
   }
 
   h1 {
