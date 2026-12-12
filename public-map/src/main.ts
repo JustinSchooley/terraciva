@@ -1,4 +1,5 @@
 import { mount } from 'svelte';
+import '@fontsource-variable/public-sans'; // self-hosted font, no external requests
 import './app.css';
 import App from './App.svelte';
 
