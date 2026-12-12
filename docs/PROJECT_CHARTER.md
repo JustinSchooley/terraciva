@@ -1,5 +1,7 @@
 # TerraCiv — Project Charter
 
+Historical (March 2026). The core/ folder was never built; the live layout is db/, etl/, api/, web/.
+
 ## Vision
 
 **TerraCiv** is a reusable GIS database framework for municipal governments, developed against a specific town implementation but architected so the core system applies to any small-to-mid-size municipality. Town-specific features are layered on top, never baked into the core.
