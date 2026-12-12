@@ -1,0 +1,12 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets (the app holds none, but keep it that way)
+.env
+.env.*
+!.env.example
+
+# Real data stays out of git. Only the clearly fake sample files are committed.
+public/data/*
+!public/data/sample/

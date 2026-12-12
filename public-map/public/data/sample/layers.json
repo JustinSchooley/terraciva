@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "basemaps": [
+    {
+      "id": "streets",
+      "title": "Streets",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "plain",
+      "title": "Plain",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/copyright"
+    }
+  ],
+  "groups": [
+    {
+      "id": "base",
+      "title": "Base"
+    },
+    {
+      "id": "planning",
+      "title": "Planning"
+    },
+    {
+      "id": "districts",
+      "title": "Districts"
+    },
+    {
+      "id": "hazards",
+      "title": "Hazards"
+    }
+  ],
+  "layers": [
+    {
+      "id": "parcels",
+      "title": "Parcels (SAMPLE DATA)",
+      "group": "base",
+      "visible": true,
+      "opacity": 1,
+      "geometry": "polygon",
+      "role": "parcel",
+      "source": {
+        "type": "pmtiles",
+        "url": "parcels.pmtiles",
+        "sourceLayer": "parcels"
+      },
+      "legend": [
+        {
+          "label": "Parcel boundary",
+          "color": "#167525",
+          "pattern": "outline"
+        }
+      ],
+      "popup": [
+        {
+          "field": "parcel_id",
+          "label": "Parcel"
+        },
+        {
+          "field": "address",
+          "label": "Address"
+        },
+        {
+          "field": "zoning",
+          "label": "Zoning"
+        },
+        {
+          "field": "land_use",
+          "label": "Land use"
+        },
+        {
+          "field": "acres",
+          "label": "Acreage",
+          "format": "acres"
+        }
+      ],
+      "info": "Sample parcel lines. Not real property data.",
+      "attribution": "Town of Greeneville (sample data)"
+    },
+    {
+      "id": "zoning",
+      "title": "Zoning (SAMPLE DATA)",
+      "group": "planning",
+      "visible": true,
+      "opacity": 0.6,
+      "geometry": "polygon",
+      "source": {
+        "type": "pmtiles",
+        "url": "zoning.pmtiles",
+        "sourceLayer": "zoning"
+      },
+      "styleField": "zone",
+      "legend": [
+        {
+          "value": "R1",
+          "label": "R1 Low Density Residential",
+          "code": "R1",
+          "color": "#b7d9bd",
+          "pattern": "solid"
+        },
+        {
+          "value": "B2",
+          "label": "B2 General Business",
+          "code": "B2",
+          "color": "#e6d3a3",
+          "pattern": "hatch"
+        },
+        {
+          "value": "M1",
+          "label": "M1 Light Industrial",
+          "code": "M1",
+          "color": "#c9bfdc",
+          "pattern": "dots"
+        }
+      ],
+      "popup": [
+        {
+          "field": "zone",
+          "label": "Zone"
+        },
+        {
+          "field": "zone_name",
+          "label": "Zone name"
+        }
+      ],
+      "info": "Sample zoning districts. Official zoning is defined by the adopted ordinance.",
+      "attribution": "Town of Greeneville (sample data)"
+    },
+    {
+      "id": "wards",
+      "title": "Wards (SAMPLE DATA)",
+      "group": "districts",
+      "visible": false,
+      "opacity": 0.5,
+      "geometry": "polygon",
+      "source": {
+        "type": "pmtiles",
+        "url": "wards.pmtiles",
+        "sourceLayer": "wards"
+      },
+      "styleField": "ward",
+      "legend": [
+        {
+          "value": "Ward 1",
+          "label": "Ward 1",
+          "code": "1",
+          "color": "#f2c9a0",
+          "pattern": "solid"
+        },
+        {
+          "value": "Ward 2",
+          "label": "Ward 2",
+          "code": "2",
+          "color": "#a9c6e8",
+          "pattern": "hatch"
+        }
+      ],
+      "popup": [
+        {
+          "field": "ward",
+          "label": "Ward"
+        }
+      ],
+      "info": "Sample ward boundaries.",
+      "attribution": "Town of Greeneville (sample data)"
+    },
+    {
+      "id": "flood",
+      "title": "FEMA flood zones (SAMPLE DATA)",
+      "group": "hazards",
+      "visible": false,
+      "opacity": 0.6,
+      "geometry": "polygon",
+      "source": {
+        "type": "pmtiles",
+        "url": "flood.pmtiles",
+        "sourceLayer": "flood"
+      },
+      "styleField": "zone",
+      "legend": [
+        {
+          "value": "AE",
+          "label": "AE: 1% annual chance",
+          "code": "AE",
+          "color": "#8fb8e8",
+          "pattern": "cross-hatch"
+        },
+        {
+          "value": "X",
+          "label": "X: minimal risk",
+          "code": "X",
+          "color": "#e4e8ec",
+          "pattern": "dots"
+        }
+      ],
+      "popup": [
+        {
+          "field": "zone",
+          "label": "FEMA flood zone"
+        }
+      ],
+      "info": "Sample flood zones. Check the effective FEMA map for the official determination.",
+      "minZoom": 10,
+      "attribution": "Town of Greeneville (sample data)"
+    }
+  ]
+}
