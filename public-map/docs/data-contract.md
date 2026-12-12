@@ -1,0 +1,73 @@
+# Data contract (proposal, milestone 1)
+
+These are the files the map reads. The real export should match these field names. The matching
+TypeScript types are in `src/lib/types.ts`; change both together.
+
+All files live in one data folder. Sample versions are in `public/data/sample/` and are clearly fake.
+
+## layers.json
+
+```
+{ version, basemaps[], groups[], layers[] }
+```
+
+| Level   | Field                | Meaning                                                                   |
+| ------- | -------------------- | ------------------------------------------------------------------------- |
+| basemap | `id`, `title`        | Basemap choices (Streets, Plain)                                          |
+| group   | `id`, `title`        | Panel headings: Base, Planning, Districts, Hazards                        |
+| layer   | `id`                 | Unique, lowercase, hyphenated                                             |
+|         | `title`              | Name shown in the panel                                                   |
+|         | `group`              | A group `id`                                                              |
+|         | `visible`            | On at first load                                                          |
+|         | `opacity`            | 0 to 1, default 1                                                         |
+|         | `geometry`           | `polygon`, `line` or `point`                                              |
+|         | `source`             | `{ type: "pmtiles", url, sourceLayer }`                                   |
+|         | `styleField`         | Attribute that selects the legend entry for each feature                  |
+|         | `legend[]`           | `{ value, label, code, color, pattern }`                                  |
+|         | `popup[]`            | `{ field, label, format }`: fields shown on tap. Empty = not identifiable |
+|         | `info`               | Plain-language note under the info button                                 |
+|         | `minZoom`, `maxZoom` | Optional visibility limits                                                |
+|         | `role`               | `"parcel"` on the one layer that opens the parcel details sheet           |
+
+Legend `pattern` is one of `solid`, `hatch`, `cross-hatch`, `dots`, `outline`. Every entry needs a
+pattern or a `code`, so meaning never depends on color alone.
+
+Popup `format` is one of `text` (default), `number`, `currency`, `date`, `acres`.
+Parcel owner, mailing address, sale price and appraisal values are public and may be listed here.
+Add or remove them in `popup`; no code change is needed.
+
+## Vector tiles (`*.pmtiles`)
+
+One file per layer, Web Mercator. The layer name inside the file must equal `source.sourceLayer`.
+Attribute names must match `styleField` and the popup `field` values. Parcel layer fields in the
+sample: `parcel_id`, `address`, `zoning`, `land_use`, `acres`.
+
+## search-address.json and search-parcel.json
+
+```
+{ version, columns[], rows[][] }
+```
+
+Rows are arrays in the order given by `columns`, so the file stays small.
+Coordinates are longitude and latitude in EPSG:4326.
+
+| File                  | Columns                           |
+| --------------------- | --------------------------------- |
+| `search-address.json` | `label`, `parcelId`, `lon`, `lat` |
+| `search-parcel.json`  | `parcelId`, `label`, `lon`, `lat` |
+
+Owner-name search needs a small backend and is not part of the static version.
+
+## data-updated.json
+
+```
+{ "updated": "2026-12-01" }
+```
+
+ISO date. Shown on screen as `12/01/26`.
+
+## Open questions for the town
+
+- Final attribute list for parcel details.
+- Whether layers need `minZoom` rules beyond the flood example.
+- Which basemap tiles to use in production (see the README note on basemaps).

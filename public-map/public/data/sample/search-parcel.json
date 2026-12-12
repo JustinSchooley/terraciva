@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "columns": ["parcelId", "label", "lon", "lat"],
+  "rows": [
+    ["SAMPLE-0001", "100 SAMPLE ST", -82.8305, 36.1631],
+    ["SAMPLE-0002", "102 SAMPLE ST", -82.8298, 36.1631],
+    ["SAMPLE-0003", "200 EXAMPLE AVE", -82.8321, 36.1648]
+  ]
+}
