@@ -15,7 +15,8 @@
       "type": "xyz",
       "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       "attribution": "\u00a9 OpenStreetMap contributors",
-      "sourceUrl": "https://www.openstreetmap.org/copyright"
+      "sourceUrl": "https://www.openstreetmap.org/copyright",
+      "flavor": "grayscale"
     },
     {
       "id": "aerial",

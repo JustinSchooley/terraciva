@@ -1,5 +1,5 @@
 import { DATA_BASE } from './config';
-import type { DataUpdatedFile } from './types';
+import type { DataUpdatedFile, LayersFile } from './types';
 
 /** Fetch one JSON file from the data folder. Throws a readable error on failure. */
 export async function loadJson<T>(name: string): Promise<T> {
@@ -19,4 +19,8 @@ export function formatShortDate(iso: string): string {
 export async function loadDataUpdated(): Promise<string> {
   const file = await loadJson<DataUpdatedFile>('data-updated.json');
   return formatShortDate(file.updated);
+}
+
+export async function loadLayers(): Promise<LayersFile> {
+  return loadJson<LayersFile>('layers.json');
 }
