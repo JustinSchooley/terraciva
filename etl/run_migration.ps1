@@ -10,7 +10,7 @@
 .EXAMPLE
   $env:PGPASSWORD = Read-Host 'Postgres password'      # for this session only
   .\run_migration.ps1 -PgHost homelab.local -BackupDir D:\pg_backups
-  .\run_migration.ps1 -PgHost 10.1.1.64 -BackupDir '\\nas\terraciv_tog_backups'
+  .\run_migration.ps1 -PgHost 10.1.1.64 -BackupDir '\\nas\terraciv-backups'
 #>
 param(
     [string]$GeoData    = 'C:\Town GIS\GeoData',
@@ -23,7 +23,8 @@ param(
     [ValidateSet('relabel', 'transform')]
     [string]$StatePlaneMode = 'relabel',
     [ValidateSet('promote', 'archive', 'stage')]
-    [string[]]$Dispositions = @('promote', 'archive', 'stage')
+    [string[]]$Dispositions = @('promote', 'archive', 'stage'),
+    [int]$MaxMigration = 4
 )
 
 # 'Continue', not 'Stop': Windows PowerShell 5.1 turns ogr2ogr/psql warnings on stderr into
@@ -53,8 +54,10 @@ if (-not $SkipBackup) {
 # 2. migrations ---------------------------------------------------------------
 Write-Host '2. Applying migrations'
 # Only numbered files (NNN_name.sql); skips _TEMPLATE_schema.sql and other notes.
+# 005 to 009 are post-load steps applied separately. -MaxMigration defaults to 4
+# so this runner applies only 001 to 004 before the load, as it did before.
 Get-ChildItem (Join-Path (Join-Path $repo 'db') 'migrations') -Filter '*.sql' |
-    Where-Object { $_.Name -match '^\d{3}_.+\.sql$' } | Sort-Object Name | ForEach-Object {
+    Where-Object { $_.Name -match '^\d{3}_.+\.sql$' -and [int]$_.Name.Substring(0, 3) -le $MaxMigration } | Sort-Object Name | ForEach-Object {
     Write-Host "   $($_.Name)"
     & psql @psqlConn -q -v ON_ERROR_STOP=1 -f $_.FullName
     if ($LASTEXITCODE -ne 0) { throw "Migration $($_.Name) failed; stopping before any data is loaded." }
