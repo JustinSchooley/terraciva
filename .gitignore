@@ -12,6 +12,7 @@
 *.cpg
 *.qpj
 *.gpkg
+!db/data-changes/*.gpkg
 *.geojson
 !tests/fixtures/*.geojson
 *.gdb/
