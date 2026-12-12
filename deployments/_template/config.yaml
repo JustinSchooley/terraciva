@@ -1,4 +1,4 @@
-﻿# ============================================
+# ============================================
 # TerraCiv - Deployment Config Template
 # ============================================
 # Copy deployments/_template/ to deployments/[your-town]/
@@ -19,7 +19,7 @@ database:
   host: "localhost"
   port: 5432
   name: ""
-  schema: "public"
+  schema: "operational"
 
 parcel_id:
   format_regex: ""
