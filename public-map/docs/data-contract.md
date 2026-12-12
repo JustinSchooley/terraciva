@@ -29,8 +29,11 @@ All files live in one data folder. Sample versions are in `public/data/sample/` 
 |         | `minZoom`, `maxZoom` | Optional visibility limits                                                |
 |         | `role`               | `"parcel"` on the one layer that opens the parcel details sheet           |
 
-Legend `pattern` is one of `solid`, `hatch`, `cross-hatch`, `dots`, `outline`. Every entry needs a
-pattern or a `code`, so meaning never depends on color alone.
+Legend `pattern` is one of `solid`, `hatch`, `cross-hatch`, `dots`, `outline`. Every entry needs
+both a `color` and a `pattern`, so meaning never depends on color alone. `code` is optional extra text.
+
+Attribution text is collected from the active basemap and active layers and shown on the map at all
+times. Basemap data from OpenStreetMap must carry "© OpenStreetMap contributors".
 
 Popup `format` is one of `text` (default), `number`, `currency`, `date`, `acres`.
 Parcel owner, mailing address, sale price and appraisal values are public and may be listed here.

@@ -1,7 +1,7 @@
 // Data contract: the shapes of the JSON files the app reads.
 // Keep this file in step with docs/data-contract.md. The real export must match it.
 
-/** How a legend swatch is filled. Never rely on color alone (WCAG 2.1 AA). */
+/** How a legend swatch is filled. Every entry has a color AND a pattern (WCAG 2.1 AA: never color alone). */
 export type SwatchPattern = 'solid' | 'hatch' | 'cross-hatch' | 'dots' | 'outline';
 
 export interface LegendEntry {
@@ -9,7 +9,7 @@ export interface LegendEntry {
   value?: string;
   /** Text shown next to the swatch. */
   label: string;
-  /** Short text code drawn on or beside the swatch, e.g. "R1". */
+  /** Optional short text drawn beside the swatch, e.g. "R1". Extra help; it does not replace the pattern. */
   code?: string;
   color: string;
   pattern: SwatchPattern;
@@ -47,6 +47,8 @@ export interface LayerDef {
   legend: LegendEntry[];
   /** Which fields appear when the reader taps a feature. Empty means not identifiable. */
   popup: PopupField[];
+  /** Credit line shown on the map while this layer is on, e.g. "Town of Greeneville". */
+  attribution: string;
   /** Plain-language explanation shown under the layer's info button. */
   info?: string;
   minZoom?: number;
@@ -63,6 +65,10 @@ export interface LayerGroup {
 export interface Basemap {
   id: string;
   title: string;
+  /** Credit line shown on the map while this basemap is on, e.g. "© OpenStreetMap contributors". */
+  attribution: string;
+  /** Page the credit links to (license or data provider). */
+  sourceUrl: string;
 }
 
 export interface LayersFile {
@@ -72,11 +78,14 @@ export interface LayersFile {
   layers: LayerDef[];
 }
 
-/** Search index: one row per record, columns named once to keep the file small. */
+/**
+ * Search index: one row per record, columns named once to keep the file small.
+ * A value may be null where the column is optional (see docs/data-contract.md).
+ */
 export interface SearchIndexFile {
   version: 1;
   columns: string[];
-  rows: (string | number)[][];
+  rows: (string | number | null)[][];
 }
 
 export interface DataUpdatedFile {

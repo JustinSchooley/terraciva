@@ -1,14 +1,36 @@
 {
   "version": 1,
   "basemaps": [
-    { "id": "streets", "title": "Streets" },
-    { "id": "plain", "title": "Plain" }
+    {
+      "id": "streets",
+      "title": "Streets",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "plain",
+      "title": "Plain",
+      "attribution": "\u00a9 OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/copyright"
+    }
   ],
   "groups": [
-    { "id": "base", "title": "Base" },
-    { "id": "planning", "title": "Planning" },
-    { "id": "districts", "title": "Districts" },
-    { "id": "hazards", "title": "Hazards" }
+    {
+      "id": "base",
+      "title": "Base"
+    },
+    {
+      "id": "planning",
+      "title": "Planning"
+    },
+    {
+      "id": "districts",
+      "title": "Districts"
+    },
+    {
+      "id": "hazards",
+      "title": "Hazards"
+    }
   ],
   "layers": [
     {
@@ -19,16 +41,43 @@
       "opacity": 1,
       "geometry": "polygon",
       "role": "parcel",
-      "source": { "type": "pmtiles", "url": "parcels.pmtiles", "sourceLayer": "parcels" },
-      "legend": [{ "label": "Parcel boundary", "color": "#167525", "pattern": "outline" }],
-      "popup": [
-        { "field": "parcel_id", "label": "Parcel" },
-        { "field": "address", "label": "Address" },
-        { "field": "zoning", "label": "Zoning" },
-        { "field": "land_use", "label": "Land use" },
-        { "field": "acres", "label": "Acreage", "format": "acres" }
+      "source": {
+        "type": "pmtiles",
+        "url": "parcels.pmtiles",
+        "sourceLayer": "parcels"
+      },
+      "legend": [
+        {
+          "label": "Parcel boundary",
+          "color": "#167525",
+          "pattern": "outline"
+        }
       ],
-      "info": "Sample parcel lines. Not real property data."
+      "popup": [
+        {
+          "field": "parcel_id",
+          "label": "Parcel"
+        },
+        {
+          "field": "address",
+          "label": "Address"
+        },
+        {
+          "field": "zoning",
+          "label": "Zoning"
+        },
+        {
+          "field": "land_use",
+          "label": "Land use"
+        },
+        {
+          "field": "acres",
+          "label": "Acreage",
+          "format": "acres"
+        }
+      ],
+      "info": "Sample parcel lines. Not real property data.",
+      "attribution": "Town of Greeneville (sample data)"
     },
     {
       "id": "zoning",
@@ -37,7 +86,11 @@
       "visible": true,
       "opacity": 0.6,
       "geometry": "polygon",
-      "source": { "type": "pmtiles", "url": "zoning.pmtiles", "sourceLayer": "zoning" },
+      "source": {
+        "type": "pmtiles",
+        "url": "zoning.pmtiles",
+        "sourceLayer": "zoning"
+      },
       "styleField": "zone",
       "legend": [
         {
@@ -63,10 +116,17 @@
         }
       ],
       "popup": [
-        { "field": "zone", "label": "Zone" },
-        { "field": "zone_name", "label": "Zone name" }
+        {
+          "field": "zone",
+          "label": "Zone"
+        },
+        {
+          "field": "zone_name",
+          "label": "Zone name"
+        }
       ],
-      "info": "Sample zoning districts. Official zoning is defined by the adopted ordinance."
+      "info": "Sample zoning districts. Official zoning is defined by the adopted ordinance.",
+      "attribution": "Town of Greeneville (sample data)"
     },
     {
       "id": "wards",
@@ -75,7 +135,11 @@
       "visible": false,
       "opacity": 0.5,
       "geometry": "polygon",
-      "source": { "type": "pmtiles", "url": "wards.pmtiles", "sourceLayer": "wards" },
+      "source": {
+        "type": "pmtiles",
+        "url": "wards.pmtiles",
+        "sourceLayer": "wards"
+      },
       "styleField": "ward",
       "legend": [
         {
@@ -93,8 +157,14 @@
           "pattern": "hatch"
         }
       ],
-      "popup": [{ "field": "ward", "label": "Ward" }],
-      "info": "Sample ward boundaries."
+      "popup": [
+        {
+          "field": "ward",
+          "label": "Ward"
+        }
+      ],
+      "info": "Sample ward boundaries.",
+      "attribution": "Town of Greeneville (sample data)"
     },
     {
       "id": "flood",
@@ -103,7 +173,11 @@
       "visible": false,
       "opacity": 0.6,
       "geometry": "polygon",
-      "source": { "type": "pmtiles", "url": "flood.pmtiles", "sourceLayer": "flood" },
+      "source": {
+        "type": "pmtiles",
+        "url": "flood.pmtiles",
+        "sourceLayer": "flood"
+      },
       "styleField": "zone",
       "legend": [
         {
@@ -121,9 +195,15 @@
           "pattern": "dots"
         }
       ],
-      "popup": [{ "field": "zone", "label": "FEMA flood zone" }],
+      "popup": [
+        {
+          "field": "zone",
+          "label": "FEMA flood zone"
+        }
+      ],
       "info": "Sample flood zones. Check the effective FEMA map for the official determination.",
-      "minZoom": 10
+      "minZoom": 10,
+      "attribution": "Town of Greeneville (sample data)"
     }
   ]
 }

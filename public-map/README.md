@@ -11,7 +11,7 @@ disclaimer. Panels, layers, search and tools arrive in milestones 2 to 7.
 
 ## Run it
 
-You need Node 20 or newer.
+You need Node 20.19 or newer (on the 22 line, 22.13 or newer). Check with `node -v`.
 
 ```
 cd public-map
