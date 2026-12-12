@@ -65,6 +65,7 @@
 
   /* Layout */
   --panel-width: 22.5rem; /* desktop left panel */
+  --sheet-peek: 4rem; /* phone: height of the closed bottom sheet (its tab bar) */
 }
 
 /* ---- 2. Reset ------------------------------------------------------------- */
@@ -136,4 +137,36 @@ svg {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- 4. Shared pieces ------------------------------------------------------ */
+
+/* Floating white card used for map tools, the basemap switcher and the scale bar. */
+.map-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* "Skip to map": hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  color: #ffffff;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Development stand-in for the Plain basemap: the same tiles, drawn in grays. */
+.basemap-grayscale {
+  filter: grayscale(1) contrast(0.9) brightness(1.05);
 }
