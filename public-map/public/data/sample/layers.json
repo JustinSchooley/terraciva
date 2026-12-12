@@ -4,14 +4,26 @@
     {
       "id": "streets",
       "title": "Streets",
+      "type": "xyz",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       "attribution": "\u00a9 OpenStreetMap contributors",
       "sourceUrl": "https://www.openstreetmap.org/copyright"
     },
     {
       "id": "plain",
       "title": "Plain",
+      "type": "xyz",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
       "attribution": "\u00a9 OpenStreetMap contributors",
       "sourceUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "aerial",
+      "title": "Aerial",
+      "type": "arcgis-rest",
+      "url": "https://tnmap.tn.gov/arcgis/rest/services/BASEMAPS/IMAGERY_WEB_MERCATOR/MapServer",
+      "attribution": "TDOT Aerial Surveys",
+      "sourceUrl": "https://www.tn.gov/finance/sts-gis/gis/projects"
     }
   ],
   "groups": [

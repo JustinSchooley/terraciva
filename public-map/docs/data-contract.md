@@ -11,26 +11,29 @@ All files live in one data folder. Sample versions are in `public/data/sample/` 
 { version, basemaps[], groups[], layers[] }
 ```
 
-| Level   | Field                | Meaning                                                                   |
-| ------- | -------------------- | ------------------------------------------------------------------------- |
-| basemap | `id`, `title`        | Basemap choices (Streets, Plain)                                          |
-|         | `attribution`        | Credit text shown on the map while it is on (required)                    |
-|         | `sourceUrl`          | Page the credit links to, e.g. the license page (required)                |
-| group   | `id`, `title`        | Panel headings: Base, Planning, Districts, Hazards                        |
-| layer   | `id`                 | Unique, lowercase, hyphenated                                             |
-|         | `title`              | Name shown in the panel                                                   |
-|         | `group`              | A group `id`                                                              |
-|         | `visible`            | On at first load                                                          |
-|         | `opacity`            | 0 to 1, default 1                                                         |
-|         | `geometry`           | `polygon`, `line` or `point`                                              |
-|         | `source`             | `{ type: "pmtiles", url, sourceLayer }`                                   |
-|         | `styleField`         | Attribute that selects the legend entry for each feature                  |
-|         | `legend[]`           | `{ value, label, code, color, pattern }`                                  |
-|         | `popup[]`            | `{ field, label, format }`: fields shown on tap. Empty = not identifiable |
-|         | `attribution`        | Credit text shown on the map while the layer is on (required)             |
-|         | `info`               | Plain-language note under the info button                                 |
-|         | `minZoom`, `maxZoom` | Optional visibility limits                                                |
-|         | `role`               | `"parcel"` on the one layer that opens the parcel details sheet           |
+| Level   | Field                | Meaning                                                                                                      |
+| ------- | -------------------- | ------------------------------------------------------------------------------------------------------------ |
+| basemap | `id`, `title`        | Basemap choices (Streets, Plain)                                                                             |
+|         | `type`               | `pmtiles` (self-hosted vector), `arcgis-rest` (cached ArcGIS service, e.g. state aerial) or `xyz` (dev only) |
+|         | `url`                | Tile file, service address or tile template, depending on `type`                                             |
+|         | `flavor`             | Optional. Protomaps color scheme for `pmtiles` basemaps (`light`, `grayscale`, ...)                          |
+|         | `attribution`        | Credit text shown on the map while it is on (required)                                                       |
+|         | `sourceUrl`          | Page the credit links to, e.g. the license page (required)                                                   |
+| group   | `id`, `title`        | Panel headings: Base, Planning, Districts, Hazards                                                           |
+| layer   | `id`                 | Unique, lowercase, hyphenated                                                                                |
+|         | `title`              | Name shown in the panel                                                                                      |
+|         | `group`              | A group `id`                                                                                                 |
+|         | `visible`            | On at first load                                                                                             |
+|         | `opacity`            | 0 to 1, default 1                                                                                            |
+|         | `geometry`           | `polygon`, `line` or `point`                                                                                 |
+|         | `source`             | `{ type: "pmtiles", url, sourceLayer }`                                                                      |
+|         | `styleField`         | Attribute that selects the legend entry for each feature                                                     |
+|         | `legend[]`           | `{ value, label, code, color, pattern }`                                                                     |
+|         | `popup[]`            | `{ field, label, format }`: fields shown on tap. Empty = not identifiable                                    |
+|         | `attribution`        | Credit text shown on the map while the layer is on (required)                                                |
+|         | `info`               | Plain-language note under the info button                                                                    |
+|         | `minZoom`, `maxZoom` | Optional visibility limits                                                                                   |
+|         | `role`               | `"parcel"` on the one layer that opens the parcel details sheet                                              |
 
 Legend `pattern` is one of `solid`, `hatch`, `cross-hatch`, `dots`, `outline`. Every entry needs
 both a `color` and a `pattern`, so meaning never depends on color alone. `code` is optional extra text.
@@ -41,6 +44,13 @@ times. Basemap data from OpenStreetMap must carry "© OpenStreetMap contributors
 Popup `format` is one of `text` (default), `number`, `currency`, `date`, `acres`.
 Parcel owner, mailing address, sale price and appraisal values are public and may be listed here.
 Add or remove them in `popup`; no code change is needed.
+
+### Basemap notes
+
+- The sample `xyz` basemaps use the public OpenStreetMap server for development only. Production
+  Streets and Plain will be `pmtiles` entries reading one self-hosted file with two flavors.
+- Aerial uses the state TNMap imagery service (TDOT orthoimagery, Web Mercator). Its credit line is
+  "TDOT Aerial Surveys". Confirm usage terms with the state (STS GIS) before launch.
 
 ## Vector tiles (`*.pmtiles`)
 

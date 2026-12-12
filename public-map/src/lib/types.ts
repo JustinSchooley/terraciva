@@ -65,6 +65,17 @@ export interface LayerGroup {
 export interface Basemap {
   id: string;
   title: string;
+  /**
+   * How the basemap is drawn:
+   * - "pmtiles": self-hosted vector tiles, styled in the app (Protomaps flavor below)
+   * - "arcgis-rest": a cached ArcGIS map service, such as the state aerial imagery
+   * - "xyz": plain {z}/{x}/{y} image tiles (development only)
+   */
+  type: 'pmtiles' | 'arcgis-rest' | 'xyz';
+  /** Tile file, service address or tile template, depending on `type`. */
+  url: string;
+  /** Protomaps color scheme for "pmtiles" basemaps, e.g. "light" or "grayscale". */
+  flavor?: string;
   /** Credit line shown on the map while this basemap is on, e.g. "© OpenStreetMap contributors". */
   attribution: string;
   /** Page the credit links to (license or data provider). */
