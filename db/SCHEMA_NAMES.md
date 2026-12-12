@@ -16,7 +16,7 @@ Five lifecycle schemas replace the archived 23-schema design in `docs/archive/23
 
 ## Migration order
 
-The runner applies `NNN_name.sql` in name order. Files `005`–`008` are not in this repo.
+The runner applies `NNN_name.sql` in name order. Files `001` through `009` are in this repo. `005` through `009` are post-load steps.
 
 | File | Creates |
 | --- | --- |
