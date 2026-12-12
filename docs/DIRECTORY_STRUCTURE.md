@@ -29,7 +29,14 @@ terraciv/
 │   │   ├── 001_foundation.sql
 │   │   ├── 002_edit_history.sql
 │   │   ├── 003_ref_tables.sql
-│   │   └── 004_promote_functions.sql
+│   │   ├── 004_promote_functions.sql
+│   │   ├── 005_quarantine_duplicates.sql
+│   │   ├── 006_quarantine_outside_points.sql
+│   │   ├── 007_web_schema.sql
+│   │   ├── 008_clip_regional_layers.sql
+│   │   └── 009_roles_catalog_lookups.sql
+│   ├── data-changes/               # One SQL file and GeoPackage per rezoning
+│   │   └── README.md
 │   ├── views/                      # _web view definitions (placeholder)
 │   ├── functions/                  # Stored functions (placeholder)
 │   └── seeds/                      # Reference / lookup data inserts (placeholder)
@@ -82,8 +89,14 @@ terraciv/
 │   ├── architecture/               # Current inventory
 │   │   └── tog_gis_inventory.md
 │   ├── reports/                    # Dated run reports
+│   │   ├── repo-comparison_2026-12-11.md
+│   │   ├── upgrade-report.md
+│   │   └── cursor-report-db.md
 │   ├── reference/                  # Static reference material (gitignored binaries)
 │   ├── archive/                    # Retired / superseded documents
+│   │   ├── prompts/                # Early planning prompts
+│   │   │   ├── context_start.md
+│   │   │   └── conversation-summary-01.md
 │   │   ├── 23-schema/              # Retired DDL and the 23-schema design reports
 │   │   ├── TerraCiv_Architecture_Update_Instructions.md
 │   │   ├── TERRACIV_REPO_UPDATE_INSTRUCTIONS.md
@@ -99,10 +112,6 @@ terraciv/
 │
 ├── context-kits/
 │   └── README.md                   # How to assemble phase "kits" for Claude Projects
-│
-├── prompts/
-│   ├── context_start.md            # Early planning prompt and Claude Project setup notes
-│   └── conversation-summary-01.md  # Condensed decisions from March 2026
 │
 ├── scripts/
 │   └── exist-inventory-gis.py      # Python GIS inventory walker (stdout / tables)
@@ -144,6 +153,7 @@ SQL database work. The **primary copy** of all schema definitions lives here.
 | **views/** | Reserved for `_web` view definitions (currently placeholder). |
 | **functions/** | Reserved for stored functions (parcel identify, etc.) (currently placeholder). |
 | **seeds/** | Reserved for reference/lookup data inserts (currently placeholder). |
+| **data-changes/README.md** | How a rezoning is recorded: one numbered SQL file and its changed-features GeoPackage. |
 
 ---
 
@@ -224,6 +234,8 @@ All project documentation. Split into three tiers:
 
 | File | Purpose |
 |------|---------|
+| **prompts/context_start.md** | Early planning prompt covering Claude Project setup for municipal GIS work. |
+| **prompts/conversation-summary-01.md** | Condensed decisions from March 2026: architecture, stack, folder layout, Greeneville config snapshot. |
 | **23-schema/Schema_Design_Progress_Report.md** | Phase 2 write-up of the retired 23-schema design. The live registry is `db/SCHEMA_NAMES.md`. |
 | **23-schema/TerraCiv_DDL_Handoff_Report.md** | DDL writing brief for the retired design: locked decisions and the old `000`–`026` file list. |
 | **23-schema/TerraCiv_Software_Manager_Status_Report.md** | Earlier one-page status. Superseded by the five-schema work. |
@@ -260,15 +272,6 @@ Phase subfolders (`Phase-1-Data-Sources/` through `Phase-4-Additional-Layers/`) 
 
 ---
 
-## `prompts/`
-
-| File | Purpose |
-|------|---------|
-| **context_start.md** | Early planning prompt covering Claude Project setup for municipal GIS work. |
-| **conversation-summary-01.md** | Condensed decisions from March 2026: architecture, stack, folder layout, Greeneville config snapshot. |
-
----
-
 ## `scripts/`
 
 | File | Purpose |
@@ -299,4 +302,3 @@ Phase subfolders (`Phase-1-Data-Sources/` through `Phase-4-Additional-Layers/`) 
 ---
 
 *Update this file when you add major directories, new top-level files, or change the role of existing paths.*
-*Repository: `OneDrive - TOWN OF GREENEVILLE\code\repos\terraciv`*
