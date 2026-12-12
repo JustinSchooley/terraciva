@@ -16,8 +16,6 @@ All files live in one data folder. Sample versions are in `public/data/sample/` 
 | basemap | `id`, `title`        | Basemap choices (Streets, Plain)                                          |
 |         | `attribution`        | Credit text shown on the map while it is on (required)                    |
 |         | `sourceUrl`          | Page the credit links to, e.g. the license page (required)                |
-|         | `attribution`        | Credit text shown on the map while it is on (required)                    |
-|         | `sourceUrl`          | Page the credit links to, e.g. the license page (required)                |
 | group   | `id`, `title`        | Panel headings: Base, Planning, Districts, Hazards                        |
 | layer   | `id`                 | Unique, lowercase, hyphenated                                             |
 |         | `title`              | Name shown in the panel                                                   |
@@ -29,7 +27,6 @@ All files live in one data folder. Sample versions are in `public/data/sample/` 
 |         | `styleField`         | Attribute that selects the legend entry for each feature                  |
 |         | `legend[]`           | `{ value, label, code, color, pattern }`                                  |
 |         | `popup[]`            | `{ field, label, format }`: fields shown on tap. Empty = not identifiable |
-|         | `attribution`        | Credit text shown on the map while the layer is on (required)             |
 |         | `attribution`        | Credit text shown on the map while the layer is on (required)             |
 |         | `info`               | Plain-language note under the info button                                 |
 |         | `minZoom`, `maxZoom` | Optional visibility limits                                                |
