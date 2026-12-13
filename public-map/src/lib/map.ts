@@ -6,11 +6,14 @@ import VectorLayer from 'ol/layer/Vector';
 import VectorSource from 'ol/source/Vector';
 import { Circle as CircleStyle, Fill, Stroke, Style } from 'ol/style';
 import { fromLonLat, transformExtent } from 'ol/proj';
+import VectorTileLayer from 'ol/layer/VectorTile';
+import { PMTilesVectorSource } from 'ol-pmtiles';
 import type BaseLayer from 'ol/layer/Base';
-import { HOME_CENTER, HOME_ZOOM, LOCATE_ZOOM, MESSAGE_MS, TOWN_EXTENT } from './config';
+import { DATA_BASE, HOME_CENTER, HOME_ZOOM, LOCATE_ZOOM, MESSAGE_MS, TOWN_EXTENT } from './config';
 import { app } from './app-state.svelte';
 import { createBasemapLayer } from './basemaps';
-import type { Basemap } from './types';
+import { createLayerStyle } from './layer-styles';
+import type { Basemap, LayerDef, LayersFile } from './types';
 
 /** One saved map position, for the previous / next extent buttons. */
 interface ViewState {
@@ -39,6 +42,8 @@ export class MapController {
   readonly map: Map;
 
   private basemapLayer: BaseLayer | null = null;
+  private readonly dataLayers = new globalThis.Map<string, VectorTileLayer>();
+  private readonly failedLayers = new Set<string>();
   private readonly locationSource = new VectorSource();
   private messageTimer: number | undefined;
 
@@ -101,6 +106,47 @@ export class MapController {
     this.map.getLayers().insertAt(0, layer);
     this.basemapLayer = layer;
     app.basemapId = basemap.id;
+  }
+
+  // ---- Data layers -----------------------------------------------------------
+
+  /**
+   * Make the map match the layer menu. A layer is created the first time it is switched on,
+   * so tile files nobody asks for are never downloaded.
+   */
+  syncLayers(file: LayersFile, visibleIds: string[], opacity: Record<string, number>): void {
+    file.layers.forEach((def, index) => {
+      const visible = visibleIds.includes(def.id);
+      let layer = this.dataLayers.get(def.id);
+      if (!layer && visible) {
+        layer = this.createDataLayer(def, index);
+        this.dataLayers.set(def.id, layer);
+        this.map.addLayer(layer);
+      }
+      layer?.setVisible(visible);
+      layer?.setOpacity(opacity[def.id] ?? def.opacity ?? 1);
+    });
+  }
+
+  private createDataLayer(def: LayerDef, index: number): VectorTileLayer {
+    const source = new PMTilesVectorSource({
+      url: new URL(DATA_BASE + def.source.url, document.baseURI).href,
+    });
+    source.on('tileloaderror', () => {
+      // Say it once per layer, not once per tile.
+      if (this.failedLayers.has(def.id)) return;
+      this.failedLayers.add(def.id);
+      this.say(`The ${def.title} layer could not be loaded.`);
+    });
+    return new VectorTileLayer({
+      source,
+      style: createLayerStyle(def),
+      // Parcel lines stay on top so they remain visible over area layers;
+      // the others stack in layers.json order.
+      zIndex: def.role === 'parcel' ? 50 : 10 + index,
+      minZoom: def.minZoom !== undefined ? def.minZoom - 0.001 : undefined,
+      maxZoom: def.maxZoom,
+    });
   }
 
   // ---- Buttons ---------------------------------------------------------------

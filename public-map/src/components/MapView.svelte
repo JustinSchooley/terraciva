@@ -30,6 +30,17 @@
       if (first) controller.setBasemap(first);
     }
   });
+
+  // Keep the drawn layers in step with the layer menu (on/off and opacity).
+  $effect(() => {
+    if (controller && app.layers) {
+      controller.syncLayers(
+        app.layers,
+        $state.snapshot(app.visibleLayerIds),
+        $state.snapshot(app.layerOpacity),
+      );
+    }
+  });
 </script>
 
 <main class="map-area">
