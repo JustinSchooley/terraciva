@@ -57,6 +57,13 @@ The app reads files from `public/data/sample/` (see `DATA_BASE` in `src/lib/conf
 Real exports go in a different folder under `public/data/`, which git ignores. Never commit real
 data, dumps, `.env` files or credentials. See `docs/data-contract.md` for the exact fields.
 
+### Sample tile files
+
+The `.pmtiles` files in `public/data/sample/` are invented and tiny. To rebuild them:
+`pip install pmtiles mapbox-vector-tile shapely numpy`, then `python scripts/make-sample-tiles.py`
+from this folder. Real exports are never committed; the real tile files go in `public/data/` (git
+ignores everything there except `sample/`).
+
 ## Adding a layer
 
 Layers are described in `layers.json`, not in code. To add one:
