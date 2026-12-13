@@ -13,6 +13,7 @@
       .then((file) => {
         app.layers = file;
         app.visibleLayerIds = file.layers.filter((l) => l.visible).map((l) => l.id);
+        app.layerOpacity = Object.fromEntries(file.layers.map((l) => [l.id, l.opacity ?? 1]));
       })
       .catch((error: Error) => (app.loadError = error.message));
 

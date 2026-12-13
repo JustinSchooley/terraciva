@@ -2,6 +2,7 @@
   import { app, type PanelTab } from '../lib/app-state.svelte';
   import { DISCLAIMER } from '../lib/config';
   import Icon from './Icon.svelte';
+  import LayerList from './LayerList.svelte';
   import type { IconName } from '../lib/icons';
 
   const tabs: { id: PanelTab; label: string; icon: IconName }[] = [
@@ -72,7 +73,7 @@
       <p class="note">Select a parcel on the map to see its details here.</p>
     {:else if app.tab === 'layers'}
       <h2>Layers</h2>
-      <p class="note">The layer list and legend are coming in a later update.</p>
+      <LayerList />
     {:else}
       <h2>Help</h2>
       <p>

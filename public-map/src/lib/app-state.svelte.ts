@@ -12,6 +12,8 @@ export const app = $state({
   basemapId: '',
   /** Ids of layers switched on. Milestone 3 will change this from the layer menu. */
   visibleLayerIds: [] as string[],
+  /** Opacity per layer id, 0 to 1. Starts from layers.json; the layer menu changes it. */
+  layerOpacity: {} as Record<string, number>,
 
   /** Left panel (desktop) or bottom sheet (phone). */
   tab: 'search' as PanelTab,
