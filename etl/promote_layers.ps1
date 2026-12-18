@@ -11,7 +11,7 @@
   rather than overwritten; rerun a single row with -Force after reviewing it.
 
 .EXAMPLE
-  .\promote_layers.ps1 -PgHost 10.1.1.64
+  .\promote_layers.ps1 -PgHost 10.1.1.70
   .\promote_layers.ps1 -Only L001 -Force
 #>
 param(

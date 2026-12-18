@@ -18,7 +18,7 @@
   use %APPDATA%\postgresql\pgpass.conf.
 
 .EXAMPLE
-  .\load_staging.ps1 -PgHost 10.1.1.64
+  .\load_staging.ps1 -PgHost 10.1.1.70
   .\load_staging.ps1 -PgHost localhost -Only L001,L022       # just two rows
   .\load_staging.ps1 -Dispositions promote,archive           # skip stage-only rows
 #>

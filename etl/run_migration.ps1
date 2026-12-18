@@ -10,7 +10,7 @@
 .EXAMPLE
   $env:PGPASSWORD = Read-Host 'Postgres password'      # for this session only
   .\run_migration.ps1 -PgHost homelab.local -BackupDir D:\pg_backups
-  .\run_migration.ps1 -PgHost 10.1.1.64 -BackupDir '\\nas\terraciv-backups'
+  .\run_migration.ps1 -PgHost 10.1.1.70 -BackupDir '\\nas\terraciv-backups'
 #>
 param(
     [string]$GeoData    = 'C:\Town GIS\GeoData',
