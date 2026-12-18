@@ -1,0 +1,2 @@
+ord_no,instrument,ord_type,title,adopted_date,effective_date,code_section,doc_link,notes
+PLACEHOLDER-DATA-CORRECTION,ordinance,data-correction,PLACEHOLDER — data correction (not a real town ordinance),,,,,"Not a real ordinance. Template row for data corrections. Replace or delete when the register is loaded. ord_type values in use: rezoning, annexation, text-amendment, data-correction, other."
