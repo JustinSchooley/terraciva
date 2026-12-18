@@ -75,8 +75,7 @@ BEGIN
         TG_OP,
         COALESCE(
             NULLIF(current_setting('terraciv.ord_no', true), ''),
-            NULLIF(COALESCE(v_new, v_old)->>'ordinance_id', ''),
-            NULLIF(COALESCE(v_new, v_old)->>'ord_no', '')
+            NULLIF(COALESCE(v_new, v_old)->>'ordinance_id', '')
         ),
         NULLIF(current_setting('terraciv.change_note', true), ''),
         v_old,
