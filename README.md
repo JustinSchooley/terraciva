@@ -34,6 +34,6 @@ See `db/SCHEMA_NAMES.md` for the five lifecycle schemas (`staging`, `operational
 
 ## Development Status
 
-Phase 1 (data inventory) is complete. The live schema is five lifecycle schemas in `db/migrations/001` to `010`. The old 23-schema files are in `docs/archive/23-schema/`. Dated run reports are in `docs/reports/`. Frontend and API scaffolding are placeholders.
+Phase 1 (data inventory) is complete. The live schema is five lifecycle schemas in `db/migrations/001` to `011`. The old 23-schema files are in `docs/archive/23-schema/`. Dated run reports are in `docs/reports/`. Frontend and API scaffolding are placeholders.
 
 Initial deployment target: internal read-only map viewer.

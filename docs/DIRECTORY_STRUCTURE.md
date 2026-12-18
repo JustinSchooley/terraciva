@@ -35,9 +35,12 @@ terraciv/
 │   │   ├── 007_web_schema.sql
 │   │   ├── 008_clip_regional_layers.sql
 │   │   ├── 009_roles_catalog_lookups.sql
-│   │   └── 010_editor_admin_privileges.sql
-│   ├── data-changes/               # One SQL file and GeoPackage per rezoning
-│   │   └── README.md
+│   │   ├── 010_editor_admin_privileges.sql
+│   │   └── 011_ordinance_tracking.sql
+│   ├── data-changes/               # Rezoning packages, ordinance CSV, loader
+│   │   ├── README.md
+│   │   ├── ordinance-register.template.csv
+│   │   └── load_ordinances.ps1
 │   ├── views/                      # _web view definitions (placeholder)
 │   ├── functions/                  # Stored functions (placeholder)
 │   └── seeds/                      # Reference / lookup data inserts (placeholder)
@@ -149,12 +152,12 @@ SQL database work. The **primary copy** of all schema definitions lives here.
 | **migrations/002_edit_history.sql** | `archive.edit_history` and `archive.log_edit()`. |
 | **migrations/003_ref_tables.sql** | `ref.layer_catalog`, `ref.ordinance`, `ref.etl_run_log`. |
 | **migrations/004_promote_functions.sql** | `ref.cleanse_geom()`, `ref.safe_date()`, `ref.promote_layer()`, `ref.try_promote_layer()`. |
-| **migrations/005_quarantine_duplicates.sql** through **010_editor_admin_privileges.sql** | Cleanup, web reader, regional clip, roles, lookup port, and editor/admin privileges. See `db/SCHEMA_NAMES.md`. |
+| **migrations/005_quarantine_duplicates.sql** through **011_ordinance_tracking.sql** | Cleanup, web reader, regional clip, roles, lookup port, editor/admin privileges, and ordinance tracking. See `db/SCHEMA_NAMES.md`. |
 | **docs/archive/23-schema/** | Retired 23-schema DDL, including `002_ref_lookups.sql`. Do not run that file against `tog_gis`. Its lookups are ported by `009`. |
 | **views/** | Reserved for `_web` view definitions (currently placeholder). |
 | **functions/** | Reserved for stored functions (parcel identify, etc.) (currently placeholder). |
 | **seeds/** | Reserved for reference/lookup data inserts (currently placeholder). |
-| **data-changes/README.md** | How a rezoning is recorded: one numbered SQL file and its changed-features GeoPackage. |
+| **data-changes/** | Rezoning packages, `ordinance-register.template.csv`, and `load_ordinances.ps1`. |
 
 ---
 

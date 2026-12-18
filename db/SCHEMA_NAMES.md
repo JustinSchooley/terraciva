@@ -16,7 +16,7 @@ Five lifecycle schemas replace the archived 23-schema design in `docs/archive/23
 
 ## Migration order
 
-The runner applies `NNN_name.sql` in name order. Files `001` through `010` are in this repo. `005` through `010` are post-load steps.
+The runner applies `NNN_name.sql` in name order. Files `001` through `011` are in this repo. `005` through `011` are post-load steps.
 
 | File | Creates |
 | --- | --- |
@@ -30,5 +30,6 @@ The runner applies `NNN_name.sql` in name order. Files `001` through `010` are i
 | `008_clip_regional_layers.sql` | Removes rows outside the county envelope plus 1 mile from the four regional layers, after copying them to `staging.<table>__outside`. |
 | `009_roles_catalog_lookups.sql` | NOLOGIN groups `gis_read`, `gis_editor`, `gis_etl`, `gis_admin`; LOGIN `qgis_read`; catalog publish columns; lookup port; `feature_count` refresh. |
 | `010_editor_admin_privileges.sql` | Role chain `gis_admin` → `gis_editor` → `gis_read`. Editor DML on operational plus `ref.ordinance` and INSERT on `archive.edit_history`. Admin ALL (including CREATE) on the five schemas. No logins or passwords. |
+| `011_ordinance_tracking.sql` | Nullable `ordinance_id` FK on the four tracked layers; `log_edit` stores it; archive views for edits with and without an ordinance. |
 
 `009` ports the archived lookup file: 26 code lists plus `coordinate_systems`, `organizations`, and `municipalities`. Do not run `docs/archive/23-schema/002_ref_lookups.sql` against `tog_gis`. The `qgis_read` password is set at apply time and is not stored in the migration.
